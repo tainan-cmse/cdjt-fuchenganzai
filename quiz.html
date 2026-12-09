@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你適合哪一堂工藝課？｜在陳德聚堂的學工藝</title>
+<meta name="description" content="回答 5 個小問題，找到最適合你的陳德聚堂工藝課。">
+<meta property="og:title" content="你適合哪一堂工藝課？｜在陳德聚堂的學工藝">
+<meta property="og:description" content="回答 5 個小問題，找到最適合你的陳德聚堂工藝課。">
+<meta property="og:image" content="assets/quiz/hero.jpg">
+<link rel="shortcut icon" href="assets/images/ci-3.png" type="image/x-icon">
+<style>
+  :root {
+    --red: #b8322a; --red-dark: #8f2520; --cream: #f6ecd6; --paper: #fbf7ee;
+    --ink: #2b2320; --muted: #6f625a; --gold: #a8862b; --line: #e4d6b8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .serif { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; }
+  a { color: var(--red); }
+  button { font: inherit; cursor: pointer; }
+
+  header.top { display: flex; align-items: center; gap: 10px; padding: 10px 18px;
+    background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header.top img { height: 36px; }
+  header.top a.home { color: var(--ink); text-decoration: none; font-weight: 600; }
+  header.top .back { margin-left: auto; font-size: 14px; color: var(--muted); text-decoration: none; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+
+  /* 開始畫面 */
+  .hero { background: var(--red); color: var(--cream); border-radius: 18px; overflow: hidden; }
+  .hero img { width: 100%; display: block; }
+  .hero .in { padding: 22px 22px 26px; }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(26px, 6vw, 36px); line-height: 1.3; color: #fff; }
+  .hero p { margin: 0 0 18px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 999px; padding: 13px 26px; font-size: 17px; font-weight: 600;
+    background: var(--cream); color: var(--red-dark); text-decoration: none; min-height: 48px; }
+  .btn:hover { filter: brightness(.97); }
+  .btn.red { background: var(--red); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+  /* 題目 */
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 6px 0 18px; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--red); transition: width .35s ease; }
+  .step-no { color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: .1em; }
+  .q h2 { font-size: clamp(22px, 5vw, 28px); margin: 4px 0 6px; line-height: 1.4; }
+  .q .hint { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+  .opts { display: grid; gap: 10px; }
+  @media (min-width: 600px) { .opts.two { grid-template-columns: 1fr 1fr; } }
+  .opt { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+    background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px;
+    color: var(--ink); transition: border-color .15s, transform .15s, background .15s; min-height: 64px; }
+  .opt:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .opt:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .opt[aria-pressed="true"] { border-color: var(--red); background: #fff5f0; }
+  .opt .ico { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .opt b { display: block; font-size: 17px; }
+  .opt small { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+  .fade { animation: fade .3s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* 結果 */
+  .result-head { text-align: center; margin: 8px 0 18px; }
+  .result-head .tag { display: inline-block; background: var(--red); color: #fff; border-radius: 6px;
+    padding: 2px 10px; font-size: 14px; letter-spacing: .1em; }
+  .result-head h2 { font-size: clamp(24px, 6vw, 32px); margin: 10px 0 4px; line-height: 1.35; }
+  .result-head p { color: var(--muted); margin: 0; }
+  .section-title { font-size: 18px; margin: 28px 0 10px; padding-left: 10px; border-left: 4px solid var(--red); }
+  .card { display: grid; grid-template-columns: 120px 1fr; gap: 14px; background: #fff; border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card.best { border: 2px solid var(--red); box-shadow: 0 6px 20px rgba(143, 37, 32, .12); }
+  .card .pic { width: 120px; aspect-ratio: 5/7; object-fit: cover; border-radius: 8px; background: var(--cream); }
+  .card .pic.ph { display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .card h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.4; }
+  .card .meta { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .card .why { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .card .why li { font-size: 13px; background: var(--cream); color: var(--red-dark); border-radius: 99px; padding: 1px 10px; }
+  .card .intro { font-size: 15px; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .badge { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--gold);
+    border-radius: 4px; padding: 0 6px; margin-right: 6px; vertical-align: 2px; }
+  .card .act { display: flex; flex-wrap: wrap; gap: 8px; }
+  .card .act a { font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 99px; padding: 7px 16px;
+    background: var(--red); color: #fff; }
+  .card .act a.sub { background: transparent; color: var(--red); border: 1px solid var(--red); }
+  @media (max-width: 480px) { .card { grid-template-columns: 88px 1fr; } .card .pic { width: 88px; } }
+  .note { background: var(--cream); border-radius: 12px; padding: 14px 16px; font-size: 15px; margin: 18px 0; }
+  .loading { color: var(--muted); font-size: 14px; }
+  .center { text-align: center; }
+  footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px 16px 40px; border-top: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html"><img src="assets/images/ci-3.png" alt="陳德聚堂"></a>
+  <a class="home" href="index.html">陳德聚堂．府城柑哉</a>
+  <a class="back" href="learn2026.html">看全部課程 →</a>
+</header>
+
+<main id="app">
+  <!-- 開始畫面 -->
+  <section id="intro" class="fade">
+    <div class="hero">
+      <img src="assets/quiz/hero.jpg" alt="在陳德聚堂的學工藝" width="900" height="487">
+      <div class="in">
+        <h1 class="serif">你適合哪一堂工藝課？</h1>
+        <p>回答 5 個小問題（約 30 秒），幫你從陳德聚堂的工藝課裡，找出最適合你的那一堂。</p>
+        <button class="btn" id="startBtn">開始測驗 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 題目 -->
+  <section id="quiz" hidden>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div id="qbox"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prevBtn">← 上一題</button>
+      <span class="loading" id="stepText"></span>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" hidden></section>
+</main>
+
+<footer>
+  主辦單位｜陳德聚堂　執行單位｜誠美社會企業、府城甘哉<br>
+  <a href="https://www.instagram.com/fucheng.ganzai/" target="_blank" rel="noopener">Instagram</a>　·
+  <a href="https://www.accupass.com/organizer/detail/2504190817021332624449" target="_blank" rel="noopener">Accupass 活動報名</a>
+</footer>
+
+<script>
+/* =====================================================================
+   設定區：之後要改題目、加課程，只需要改這一段
+   ===================================================================== */
+
+// 新課程自動從「講師／進駐藝術家課程填報」試算表讀取（和開課儀表板同一個網址）
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbw8oLVXE9eOWDf_uwerU5KoDO8DKkw1OV8_pkAyRsYWU3j0ZXf6ZSsOAluJjSIn7tYh/exec';
+
+// 試算表的課程要「課程名稱、日期、課程簡介」都填了才會出現在測驗結果裡
+const LIVE_REQUIRED = ['title', 'date', 'intro'];
+
+// 不想公開的課程：填課程編號（試算表「課程編號」欄）
+const HIDE_IDS = [];
+
+// 每門新課的報名連結：課程編號 → Accupass 網址（Accupass 頁建好後補上即可）
+const SIGNUP_LINKS = {
+  // '20261209-ab12': 'https://www.accupass.com/event/xxxx',
+};
+const DEFAULT_SIGNUP = 'https://www.accupass.com/organizer/detail/2504190817021332624449';
+
+// 新課程至少要拿到幾分才推薦（避免推薦不太相關的課）；另外第一題選了興趣的話，課程一定要符合那個興趣
+const MIN_SCORE = 3;
+
+// 想手動指定某門課的類型時用（不填就由課名和簡介裡的關鍵字自動判斷）
+// 可用標籤：sound 聲音音樂、clay 捏塑陶藝、paint 繪畫彩繪、story 古蹟故事、food 飲食節慶、
+//          hands 動手做、listen 聽講觀察、kids 親子、beginner 新手、advanced 進階、series 系列課
+const TAG_OVERRIDES = {
+  // '20261209-ab12': ['clay', 'kids', 'hands'],
+};
+
+// 自動判斷用的關鍵字
+const KEYWORDS = {
+  sound:    ['吉他', '音響', '聲音', '音樂', '樂器', '樂手', '彈', '唱', '琴', 'Amp', '拾音', '南管', '北管', '鼓'],
+  clay:     ['陶', '捏', '泥', '土', '塑', '交趾', '剪黏'],
+  paint:    ['彩繪', '畫', '壁畫', '色彩', '書法', '繪', '墨', '版印', '印刷'],
+  story:    ['古蹟', '導覽', '建築', '故事', '歷史', '走讀', '走學', '庄頭', '人物', '廟宇', '文化', '觀察'],
+  food:     ['月餅', '料理', '餅', '食', '節慶', '中秋', '搏餅', '茶', '粿', '飲'],
+  hands:    ['實作', '體驗', '動手', '作品', '手作', '製作', '習作', '捏', 'DIY', '完成一件'],
+  listen:   ['講座', '導覽', '分享', '講解', '認識', '理解', '聽', '走讀', '觀察'],
+  kids:     ['親子', '兒童', '小朋友', '孩子', '國小', '家長', '小學'],
+  beginner: ['新手', '入門', '初學', '零基礎', '不限', '無需經驗', '不需經驗', '一般民眾'],
+  advanced: ['進階', '有基礎', '樂手', '專業', '經驗者', '深化'],
+};
+
+// 第一季（2025.12–2026.02）課程：新課還沒上線時，用來推薦「上一季的類似課程」
+const SEASON1 = [
+  { title: '如何讓你的吉他更好彈！', sub: 'Truss Rod 調整、Bridge 弦高設定、換弦全攻略', teacher: '川畑完之 × 小豬808',
+    intro: '面對不同的天氣條件，吉他的聲音都長得不一樣。學會因著環境調整自己的樂器，時時保持最佳演奏狀態。',
+    img: 'assets/quiz/guitar-play.jpg', link: 'page8.html#content4-2b', tags: ['sound', 'hands', 'advanced'] },
+  { title: '如何讓你的吉他更好聽！', sub: '拾音器設定 × Amp、破音設定關鍵', teacher: '川畑完之 × 小豬808',
+    intro: '學會聽懂琴音的表現、識別一把好琴，深化樂手的音感判斷技巧。',
+    img: 'assets/quiz/guitar-tone.jpg', link: 'page8.html#content4-2b', tags: ['sound', 'listen', 'advanced'] },
+  { title: '捏捏古蹟的樣子，捏捏自己的樣子', sub: '學會觀察環境、也學會觀察自己', teacher: '原本藝術 黃榮文',
+    intro: '人們在古蹟裡會變成不同的樣子，一座老房子也有好多樣子。觀察環境、觀察自己，並完成一件陶塑作品。',
+    img: 'assets/quiz/clay-self.jpg', link: 'https://www.accupass.com/event/2511140715105358748730', tags: ['clay', 'hands', 'beginner', 'story', 'kids'] },
+  { title: '廟宇傳統彩繪習作', sub: '認識廟宇彩繪的迷人之處', teacher: '',
+    intro: '課程包括廟宇彩繪技巧與實際操作，最後在木板上進行實作，讓學員親自體驗。',
+    img: 'assets/quiz/temple-paint.jpg', link: 'https://www.accupass.com/event/2511140743165904644490', tags: ['paint', 'hands', 'story', 'beginner'] },
+  { title: '陳德聚堂的白灰濕壁畫及試作體驗', sub: '理解壁畫在一座古蹟裡的意義', teacher: '',
+    intro: '濕壁畫結合泥作與繪畫，匠師要趁灰壁未乾時畫好。講解陳德聚堂的濕壁畫作法，並一同體驗。',
+    img: 'assets/quiz/fresco.jpg', link: 'https://www.accupass.com/event/2511140758011577803406', tags: ['paint', 'story', 'listen', 'hands', 'beginner'] },
+  { title: '從陳德聚堂人物觀察開始的陶塑練習', sub: '以古蹟中常見的「憨番」為切入點', teacher: '',
+    intro: '觀察陳德聚堂裡的人物與故事，從交趾陶、泥塑等技藝出發，捏塑出屬於自己的故事。',
+    img: 'assets/quiz/clay-figure.jpg', link: 'https://www.accupass.com/event/2601040516084226945210', tags: ['clay', 'story', 'hands'] },
+];
+
+// 題目：每個選項的 tags 會替有相同標籤的課程加分（weight 越大越重要）
+const QUESTIONS = [
+  { q: '走進百年古蹟，你最想用哪一種方式認識它？', hint: '選一個最有感覺的', weight: 3, two: true, options: [
+    { ico: '🎸', label: '聽聲音、玩音樂', desc: '樂器、聲響與音色', tags: ['sound'] },
+    { ico: '🏺', label: '用手捏出一件作品', desc: '陶土、泥塑、立體造形', tags: ['clay'] },
+    { ico: '🖌️', label: '拿起畫筆和顏料', desc: '彩繪、壁畫、色彩', tags: ['paint'] },
+    { ico: '🏛️', label: '聽故事、看建築細節', desc: '古蹟、人物、歷史', tags: ['story'] },
+    { ico: '🥮', label: '從吃的和節慶開始', desc: '月餅、搏餅、生活習俗', tags: ['food'] },
+    { ico: '🎲', label: '都想試試看！', desc: '交給命運安排', tags: [] },
+  ]},
+  { q: '上課時，你希望自己是……', hint: '', weight: 2, options: [
+    { ico: '✋', label: '整堂都在動手', desc: '帶一件作品回家最有成就感', tags: ['hands'] },
+    { ico: '⚖️', label: '一半聽、一半做', desc: '先懂原理，再動手試試', tags: ['hands', 'listen'] },
+    { ico: '👀', label: '以聽和看為主', desc: '跟著老師觀察、理解就很滿足', tags: ['listen'] },
+  ]},
+  { q: '你會跟誰一起來？', hint: '', weight: 2, options: [
+    { ico: '🙋', label: '自己一個人', desc: '專心享受一段手作時光', tags: [] },
+    { ico: '👫', label: '和朋友或另一半', desc: '一起做、一起聊', tags: [] },
+    { ico: '👨‍👩‍👧', label: '帶小孩一起', desc: '想找適合親子參加的課', tags: ['kids', 'beginner'] },
+  ]},
+  { q: '對這門手藝，你目前的程度是？', hint: '', weight: 1, options: [
+    { ico: '🌱', label: '完全新手', desc: '沒碰過也沒關係', tags: ['beginner'] },
+    { ico: '🌿', label: '有一點基礎', desc: '想往下多學一點', tags: [] },
+    { ico: '🌳', label: '已經很熟，想深入', desc: '想聽老師的專業眉角', tags: ['advanced'] },
+  ]},
+  { q: '你可以投入多少時間？', hint: '', weight: 1, options: [
+    { ico: '☕', label: '一次的體驗就好', desc: '一個下午，輕鬆參加', tags: ['single'] },
+    { ico: '📅', label: '可以連續上好幾堂', desc: '系列課，一步步學完整', tags: ['series'] },
+  ]},
+];
+
+// 依第一題答案給的結果標題
+const TYPES = {
+  sound: { name: '聽音辨器的「聲音職人」', ico: '🎸', text: '你對聲音敏感，喜歡弄懂一個東西為什麼會響、怎麼變好聽。' },
+  clay:  { name: '用手思考的「捏塑派」', ico: '🏺', text: '比起聽，你更相信雙手。給你一塊土，你就能捏出自己的故事。' },
+  paint: { name: '細看色彩的「彩繪派」', ico: '🖌️', text: '你會注意到屋簷下的顏色和紋樣，也想親手畫上一筆。' },
+  story: { name: '愛聽故事的「古蹟偵探」', ico: '🏛️', text: '每根柱子、每個人物都有來歷，你想把它們一個個找出來。' },
+  food:  { name: '從生活出發的「節慶玩家」', ico: '🥮', text: '工藝藏在日常裡，從一塊餅、一場搏餅，你就能認識一個時代。' },
+  any:   { name: '什麼都想玩的「好奇探險家」', ico: '🎲', text: '你對什麼都有興趣，每一堂課都可能是你的新嗜好。' },
+};
+
+/* =====================================================================
+   以下是程式，一般不需要修改
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LABELS = { sound: '聲音音樂', clay: '捏塑', paint: '彩繪', story: '古蹟故事', food: '飲食節慶', hands: '動手做',
+  listen: '聽講觀察', kids: '適合親子', beginner: '新手友善', advanced: '進階深入', series: '系列課', single: '單次體驗' };
+
+let answers = [];
+let step = 0;
+let liveCourses = null;   // null = 讀取中；[] = 沒有或讀不到
+
+// 背景先讀新課程
+const liveReady = fetch(ENDPOINT + '?action=list')
+  .then(r => r.json())
+  .then(out => { liveCourses = (out && out.courses || []).filter(isPublishable).map(fromSheet); })
+  .catch(() => { liveCourses = []; });
+
+function isPublishable(c) {
+  if (HIDE_IDS.includes(c.id)) return false;
+  if (!LIVE_REQUIRED.every(k => String(c[k] || '').trim())) return false;
+  const last = lastDate(c);
+  return !last || last >= todayStr();   // 已結束的課不推薦
+}
+function todayStr() {
+  const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function lastDate(c) {
+  const all = (String(c.date || '') + ' ' + String(c.sessionText || '')).match(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g) || [];
+  return all.map(s => s.replace(/\//g, '-').replace(/-(\d)(?=-|$)/g, '-0$1')).sort().pop() || '';
+}
+const driveId = u => { const m = String(u).match(/\/d\/([\w-]+)/) || String(u).match(/id=([\w-]+)/); return m ? m[1] : ''; };
+
+function autoTags(text, c) {
+  const tags = new Set();
+  for (const [tag, words] of Object.entries(KEYWORDS)) if (words.some(w => text.includes(w))) tags.add(tag);
+  if (c && (c.series === '是' || Number(c.sessions) > 1)) tags.add('series'); else tags.add('single');
+  return [...tags];
+}
+function fromSheet(c) {
+  const text = [c.title, c.planned, c.unit, c.intro, c.audience, c.teacherBio].join(' ');
+  const img = String(c.imageUrl || '').split(/\s+/).filter(Boolean)[0];
+  const time = c.startTime ? c.startTime + (c.endTime ? '–' + c.endTime : '') : '';
+  return {
+    live: true, id: c.id, title: c.title, intro: c.intro, teacher: c.unit,
+    when: [c.date, time].filter(Boolean).join(' ') + (Number(c.sessions) > 1 ? `（共 ${c.sessions} 堂）` : ''),
+    where: c.location, audience: c.audience,
+    img: img && driveId(img) ? 'https://drive.google.com/thumbnail?id=' + driveId(img) + '&sz=w400' : '',
+    link: SIGNUP_LINKS[c.id] || DEFAULT_SIGNUP, hasOwnLink: !!SIGNUP_LINKS[c.id],
+    tags: TAG_OVERRIDES[c.id] || autoTags(text, c),
+  };
+}
+SEASON1.forEach(c => { if (!c.tags.includes('series')) c.tags.push('single'); });
+
+/* ---------- 畫面 ---------- */
+$('#startBtn').onclick = () => { answers = []; step = 0; show('quiz'); renderQ(); };
+$('#prevBtn').onclick = () => { if (step === 0) { show('intro'); return; } step--; renderQ(); };
+
+function show(id) {
+  ['intro', 'quiz', 'result'].forEach(s => $('#' + s).hidden = s !== id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQ() {
+  const Q = QUESTIONS[step];
+  $('#bar').style.width = (step / QUESTIONS.length * 100) + '%';
+  $('#stepText').textContent = `${step + 1} / ${QUESTIONS.length}`;
+  $('#prevBtn').textContent = step === 0 ? '← 回首頁' : '← 上一題';
+  $('#qbox').innerHTML = `<div class="q fade">
+      <div class="step-no">第 ${step + 1} 題</div>
+      <h2 class="serif">${esc(Q.q)}</h2>
+      ${Q.hint ? `<p class="hint">${esc(Q.hint)}</p>` : '<p class="hint"></p>'}
+      <div class="opts ${Q.two ? 'two' : ''}">
+        ${Q.options.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="${answers[step] === i}">
+          <span class="ico" aria-hidden="true">${o.ico}</span><span><b>${esc(o.label)}</b><small>${esc(o.desc)}</small></span>
+        </button>`).join('')}
+      </div></div>`;
+  $('#qbox').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    answers[step] = Number(b.dataset.i);
+    b.setAttribute('aria-pressed', 'true');
+    setTimeout(() => {
+      if (step < QUESTIONS.length - 1) { step++; renderQ(); }
+      else finish();
+    }, 180);
+  });
+  const first = $('#qbox .opt'); if (first) first.focus({ preventScroll: true });
+}
+
+function score(course) {
+  let s = 0; const why = [];
+  QUESTIONS.forEach((Q, qi) => {
+    const o = Q.options[answers[qi]]; if (!o) return;
+    o.tags.forEach(t => { if (course.tags.includes(t)) { s += Q.weight; if (LABELS[t] && !why.includes(LABELS[t])) why.push(LABELS[t]); } });
+  });
+  // 程度不合的扣分：新手遇到進階課、想深入的遇到純新手課
+  const lvl = QUESTIONS[3].options[answers[3]];
+  if (lvl && lvl.tags.includes('beginner') && course.tags.includes('advanced') && !course.tags.includes('beginner')) s -= 1;
+  return { s, why };
+}
+const rank = list => list.map(c => Object.assign({}, c, score(c))).sort((a, b) => b.s - a.s);
+
+async function finish() {
+  $('#bar').style.width = '100%';
+  show('result');
+  const main = QUESTIONS[0].options[answers[0]].tags[0] || 'any';
+  const T = TYPES[main] || TYPES.any;
+  const box = $('#result');
+  box.innerHTML = `<div class="result-head fade">
+      <span class="tag">你的工藝性格</span>
+      <h2 class="serif">${T.ico} ${esc(T.name)}</h2>
+      <p>${esc(T.text)}</p>
+    </div><div id="recs"><p class="loading center">正在找最適合你的課程…</p></div>`;
+
+  if (liveCourses === null) await Promise.race([liveReady, new Promise(r => setTimeout(r, 6000))]);
+  const interest = QUESTIONS[0].options[answers[0]].tags;
+  const live = rank(liveCourses || []).filter(c => c.s >= MIN_SCORE && (!interest.length || interest.some(t => c.tags.includes(t))));
+  const past = rank(SEASON1);
+  let html = '';
+
+  if (live.length) {
+    html += `<h3 class="section-title serif">推薦給你的課程</h3>`;
+    html += live.slice(0, 3).map((c, i) => card(c, i === 0)).join('');
+    if (live.length > 3) html += `<p class="center"><a href="${DEFAULT_SIGNUP}" target="_blank" rel="noopener">看更多課程 →</a></p>`;
+    html += `<h3 class="section-title serif">也可以看看第一季的類似課程</h3>`;
+    html += past.slice(0, 2).map(c => card(c, false)).join('');
+  } else {
+    html += `<div class="note">📣 <b>新一季課程正在籌備中！</b>先看看第一季最適合你的課，新課程公布時會在
+      <a href="https://www.instagram.com/fucheng.ganzai/" target="_blank" rel="noopener">Instagram</a> 和
+      <a href="${DEFAULT_SIGNUP}" target="_blank" rel="noopener">Accupass</a> 通知。</div>`;
+    html += `<h3 class="section-title serif">第一季最適合你的課程</h3>`;
+    html += past.slice(0, 3).map((c, i) => card(c, i === 0)).join('');
+  }
+  html += `<div class="nav" style="justify-content:center;flex-wrap:wrap">
+      <button class="btn ghost" id="againBtn">↺ 再測一次</button>
+      <button class="btn red" id="shareBtn">分享給朋友</button>
+    </div>`;
+  $('#recs').innerHTML = html;
+  $('#againBtn').onclick = () => { answers = []; step = 0; show('quiz'); renderQ(); };
+  $('#shareBtn').onclick = share;
+}
+
+function card(c, best) {
+  const pic = c.img ? `<img class="pic" loading="lazy" alt="" src="${esc(c.img)}">` : `<div class="pic ph" aria-hidden="true">🏮</div>`;
+  const meta = c.live
+    ? [c.when && '📅 ' + c.when, c.where && '📍 ' + c.where, c.audience && '👥 ' + c.audience].filter(Boolean)
+    : [['第一季已結束', c.teacher].filter(Boolean).join('｜')];
+  const btn = c.live
+    ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${c.hasOwnLink ? '立即報名' : '到 Accupass 看報名'}</a>`
+    : `<a class="sub" href="${esc(c.link)}" ${/^https?:/.test(c.link) ? 'target="_blank" rel="noopener"' : ''}>看課程介紹</a>`;
+  return `<article class="card fade ${best ? 'best' : ''}">
+      ${pic}
+      <div>
+        <h3 class="serif">${best ? '<span class="badge">最推薦</span>' : ''}${esc(c.title)}</h3>
+        ${c.sub ? `<p class="meta">${esc(c.sub)}</p>` : ''}
+        <p class="meta">${meta.map(esc).join('<br>')}</p>
+        ${c.why && c.why.length ? `<ul class="why">${c.why.slice(0, 4).map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+        <p class="intro">${esc(c.intro)}</p>
+        <div class="act">${btn}</div>
+      </div>
+    </article>`;
+}
+
+async function share() {
+  const data = { title: '你適合哪一堂工藝課？', text: '我在陳德聚堂測出了我的工藝性格，你也來測測看！', url: location.href.split('#')[0] };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(data.url); $('#shareBtn').textContent = '已複製連結 ✓'; }
+  } catch (e) { /* 使用者取消分享 */ }
+}
+</script>
+</body>
+</html>
