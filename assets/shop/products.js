@@ -1,4 +1,4 @@
-/* 商品資料（目前是範例，請換成正式商品）
+/* 商品資料：門神系列（2026-12 首批，價格依藍格估價算出）
    改這個檔案就好。注意：PRODUCTS_JSON 兩個標記中間必須是標準 JSON（欄位名稱和文字都用雙引號、最後一項後面不能有逗號），
    因為結帳後端會讀這一段來重新計價。
    id：英數代號，不可重複｜price：新台幣整數｜img：圖片路徑｜stock：庫存，0 = 售完 */
@@ -9,9 +9,11 @@ window.SHOP_CONFIG = {
   freeShippingOver: 1500 // 滿額免運，0 = 不提供（後端 FREE_SHIPPING_OVER 要一致）
 };
 window.SHOP_PRODUCTS = /*PRODUCTS_JSON*/[
-  {"id": "mg-box", "name": "門神月餅禮盒（範例）", "price": 680, "img": "assets/images/2025-08-30-1.29.12.png", "tag": "節慶限定", "short": "以陳德聚堂門神為主題的月餅禮盒。", "desc": "範例商品說明：內容物、規格、保存期限、出貨時間等寫在這裡。", "stock": 20},
-  {"id": "mg-card", "name": "門神明信片組（範例）", "price": 150, "img": "assets/images/87x61.5-87x16-2.jpg", "tag": "文創", "short": "一組 4 張，門神彩繪細節。", "desc": "範例商品說明：尺寸 10×15 cm，霧面紙。", "stock": 50},
-  {"id": "mg-poster", "name": "門神海報（範例）", "price": 350, "img": "assets/images/87x61.5-87x16-3.jpg", "tag": "文創", "short": "A2 尺寸，捲筒寄送。", "desc": "範例商品說明：A2（42×59.4 cm），以捲筒包裝寄出。", "stock": 30},
-  {"id": "kit-paint", "name": "彩繪體驗材料包（範例）", "price": 980, "img": "assets/images/20260228fin-1.png", "tag": "學工藝", "short": "在家也能練習廟宇彩繪。", "desc": "範例商品說明：含木板、顏料、筆與圖稿，附線上教學影片。", "stock": 10},
-  {"id": "kit-clay", "name": "憨番陶塑材料包（範例）", "price": 880, "img": "assets/images/022720260228fin-1.png", "tag": "學工藝", "short": "捏一隻自己的憨番。", "desc": "範例商品說明：含陶土、工具與步驟圖卡。", "stock": 0}
+  {"id": "mg-set-spring", "name": "春節門神組", "price": 420, "img": "assets/shop/img/mg-doorsticker.jpg", "tag": "春節限定", "short": "門貼一對＋紅包袋 2 入＋小貼紙一對，比分開買省 50 元。", "desc": "過年三件一次備齊：A3 門神門貼一對、門神紅包袋 2 入（鬱壘、神荼各一）、5 × 7 cm 小貼紙一對。陳玉峰 1961 年原筆，2025 年修護後重現。", "stock": 50},
+  {"id": "mg-doorsticker", "name": "門神門貼一對", "price": 360, "img": "assets/shop/img/mg-doorsticker.jpg", "tag": "春節", "short": "A3 鬱壘、神荼各一張，背面印門神故事。", "desc": "A3（297 × 420 mm），250 g 雪銅紙正反印。正面是鬱壘、神荼半身，紅邊金線、不寫字；背面印門神故事。貼法：面對大門，左邊鬱壘、右邊神荼。陳玉峰 1961 年原筆，2025 年修護後重現。", "stock": 100},
+  {"id": "mg-hongbao", "name": "門神紅包袋（2 入）", "price": 60, "img": "assets/shop/img/mg-hongbao.jpg", "tag": "春節", "short": "鬱壘、神荼各一個，紅底四色印刷。", "desc": "約 9 × 18 cm，鬱壘、神荼各一個。背面有陳德聚堂中門門神介紹，用畢請妥善收存。陳玉峰 1961 年原筆，2025 年修護後重現。", "stock": 500},
+  {"id": "mg-scratchcard", "name": "刮開紅漆明信片一對", "price": 150, "img": "assets/shop/img/mg-scratchcard.jpg", "tag": "文創", "short": "刮開紅漆，看見 1961 年的原筆。", "desc": "100 × 148 mm，可直接寄出。1982 年中門刷上紅漆，門神從此藏在漆下；2025 年修復師一寸一寸除去紅漆。這張卡讓你自己刮開。鬱壘、神荼各一張。", "stock": 200},
+  {"id": "mg-folder", "name": "門神文件夾", "price": 80, "img": "assets/shop/img/mg-folder.jpg", "tag": "文創", "short": "A4 L 夾，正面神荼、背面鬱壘。", "desc": "A4 L 型文件夾（220 × 310 mm），霧面 PP。正面神荼半身、背面鬱壘半身。陳玉峰 1961 年原筆，2025 年修護後重現。", "stock": 100},
+  {"id": "mg-sticker", "name": "門神小貼紙一對", "price": 50, "img": "assets/shop/img/mg-sticker.jpg", "tag": "文創", "short": "5 × 7 cm，貼筆電、手機殼、手帳。", "desc": "約 5 × 7 cm 方形圓角貼紙，銅版加霧膜，鬱壘、神荼各一張。", "stock": 500},
+  {"id": "mg-ribbon", "name": "門神飄帶一對", "price": 280, "img": "assets/shop/img/mg-ribbon.jpg", "tag": "文創", "short": "6.3 × 100 cm 直掛布飄帶，上半段門神全身像。", "desc": "秀士布雙面印，每條 6.3 × 100 cm，鬱壘、神荼各一條。可掛在門邊、包包或禮盒上。布料印刷顏色可能與照片略有差異。陳玉峰 1961 年原筆，2025 年修護後重現。", "stock": 50}
 ]/*END_PRODUCTS_JSON*/;
