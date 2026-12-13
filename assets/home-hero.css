@@ -1,0 +1,10 @@
+/* 首頁活動輪播：滿版。圖片完整顯示，兩側用同一張圖模糊放大填滿 */
+.cid-v2y4rdYxvH .carousel{min-height:0}
+.cid-v2y4rdYxvH .item-wrapper{position:relative;overflow:hidden;background:#222}
+.cid-v2y4rdYxvH .item-wrapper::before{content:"";position:absolute;inset:-40px;background:var(--hero-bg) center/cover no-repeat;filter:blur(28px) brightness(.85);transform:scale(1.1)}
+.cid-v2y4rdYxvH .item-wrapper a{position:relative;display:block}
+.cid-v2y4rdYxvH .carousel img{position:relative;width:100%;height:min(72vh,680px);max-height:none;object-fit:contain}
+.cid-v2y4rdYxvH .mbr-overlay{display:none}
+@media (max-width:767px){.cid-v2y4rdYxvH .carousel img{height:auto;max-height:none}}
+.cid-v2y4rdYxvH .carousel-control.carousel-control-prev{margin-left:1.5rem}
+.cid-v2y4rdYxvH .carousel-control.carousel-control-next{margin-right:1.5rem}
