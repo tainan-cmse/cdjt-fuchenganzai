@@ -7,6 +7,8 @@ window.SHOP_CONFIG = {
   checkoutUrl: 'https://script.google.com/macros/s/AKfycbx9SMXtzkxRxREZoGzVlyyp8LqXEC31uKebeywzTIGSJ3YuEJx7-wd1jW19rM2FaG8/exec',
   // 開放的付款方式：'linepay'、'ecpay'（綠界信用卡／ATM）。後端要先設定好對應金鑰
   payMethods: ['linepay'],
+  // 測試期間設 true：只有網址加 ?test=1 的購物車才看得到付款按鈕
+  testOnly: true,
   shipping: 80,          // 運費（後端 Code.gs 的 SHIPPING 要一致）
   freeShippingOver: 1500 // 滿額免運，0 = 不提供（後端 FREE_SHIPPING_OVER 要一致）
 };
