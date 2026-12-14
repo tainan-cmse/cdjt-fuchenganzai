@@ -5,6 +5,8 @@
 window.SHOP_CONFIG = {
   // 結帳後端網址（Apps Script 網頁應用程式 /exec）。留空 = 結帳按鈕顯示「線上付款準備中」
   checkoutUrl: '',
+  // 開放的付款方式：'linepay'、'ecpay'（綠界信用卡／ATM）。後端要先設定好對應金鑰
+  payMethods: ['linepay'],
   shipping: 80,          // 運費（後端 Code.gs 的 SHIPPING 要一致）
   freeShippingOver: 1500 // 滿額免運，0 = 不提供（後端 FREE_SHIPPING_OVER 要一致）
 };

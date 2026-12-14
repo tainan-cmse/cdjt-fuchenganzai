@@ -40,3 +40,4 @@
 .note{font-size:.8rem;color:#8a8076;margin-top:.8rem}
 .empty{text-align:center;padding:3rem 1rem;color:#6b6157}
 @media(max-width:768px){.shop-wrap{padding-top:6rem}.pd,.cart-layout{grid-template-columns:1fr}.shop-grid{grid-template-columns:1fr 1fr;gap:.8rem}.p-body{padding:.7rem}.p-short{display:none}.p-row{flex-direction:column;align-items:stretch;gap:.4rem}.s-btn{text-align:center}}
+.s-btn.lp{background:#06c755}.s-btn.lp:hover{background:#05a948}
