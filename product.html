@@ -27,6 +27,7 @@
   
   
 
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
   <link rel="stylesheet" href="assets/shop/shop.css">
 </head>
 <body>
@@ -132,11 +133,12 @@
 <a class="cart-fab" href="cart.html">購物車<b data-cart-count style="display:none">0</b></a>
 <script src="assets/shop/products.js"></script>
 <script src="assets/shop/cart.js"></script>
+<script src="assets/shop/stage.js"></script>
 <script>
 var id=new URLSearchParams(location.search).get('id'),p=Cart.find(id),E=Cart.esc,el=document.getElementById('pd'),q=1;
 if(!p){el.innerHTML='<div class="empty">找不到這個商品。<br><br><a class="s-btn" href="shop.html">看看其他商品</a></div>';}
 else{document.title=p.name+'｜陳德聚堂選物';var out=p.stock===0;
-el.innerHTML='<div class="pd"><img src="'+E(p.img)+'" alt="'+E(p.name)+'"><div><span class="p-tag">'+E(p.tag||'')+'</span><h1>'+E(p.name)+'</h1><div class="p-price">'+Cart.money(p.price)+'</div><p>'+E(p.desc||p.short||'')+'</p>'+(out?'<p><button class="s-btn" disabled>已售完</button></p>':'<p><span class="qty"><button onclick="chg(-1)">−</button><span id="q">1</span><button onclick="chg(1)">+</button></span></p><p><button class="s-btn" onclick="Cart.add(p.id,q)">加入購物車</button> <a class="s-btn ghost" href="cart.html" onclick="Cart.add(p.id,q)">直接購買</a></p>')+'</div></div>';}
+el.innerHTML='<div class="pd">'+(window.Stage&&Stage(p.id)?'<div class="pd-stage">'+Stage(p.id)+'</div>':'<img src="'+E(p.img)+'" alt="'+E(p.name)+'">')+'<div><span class="p-tag">'+E(p.tag||'')+'</span><h1>'+E(p.name)+'</h1><div class="p-price">'+Cart.money(p.price)+'</div><p>'+E(p.desc||p.short||'')+'</p>'+(out?'<p><button class="s-btn" disabled>已售完</button></p>':'<p><span class="qty"><button onclick="chg(-1)">−</button><span id="q">1</span><button onclick="chg(1)">+</button></span></p><p><button class="s-btn" onclick="Cart.add(p.id,q)">加入購物車</button> <a class="s-btn ghost" href="cart.html" onclick="Cart.add(p.id,q)">直接購買</a></p>')+'</div></div>';}
 function chg(d){q=Math.max(1,Math.min(q+d,p.stock||99));document.getElementById('q').textContent=q;}
 </script>
 </body>

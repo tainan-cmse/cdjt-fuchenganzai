@@ -27,6 +27,7 @@
   
   
 
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
   <link rel="stylesheet" href="assets/shop/shop.css">
 </head>
 <body>
@@ -62,9 +63,23 @@
         </div>
     </nav>
 </section>
-<section class="shop-wrap" id="shop"><div class="container">
-<h1>門神系列｜把門神請回家</h1><p class="shop-lead">陳德聚堂中門的神荼、鬱壘，陳玉峰 1961 年原筆，2025 年修護後重現。</p>
-<div class="shop-grid" id="grid"></div></div></section>
+<section class="sx" id="shop"><div class="sx-in">
+<div class="sx-hero">
+<div>
+<div class="sx-eyebrow">陳德聚堂文創｜第一篇</div>
+<h1 class="sx-serif">門神篇<br>把門神請回家</h1>
+<p>陳德聚堂中門的神荼、鬱壘，是陳玉峰 1961 年的原筆。1982 年被紅漆蓋住，2025 年修護後重新現身。</p>
+<div class="sx-pills"><span class="on">門神篇</span><span>匾額篇・籌備中</span><span>壁畫篇・籌備中</span></div>
+</div>
+<div class="sx-figs">
+<figure><img src="assets/shop/img/mg/yulu.jpg" alt="鬱壘全身"><figcaption class="sx-serif">鬱壘</figcaption></figure>
+<figure><img src="assets/shop/img/mg/shentu.jpg" alt="神荼全身"><figcaption class="sx-serif">神荼</figcaption></figure>
+</div>
+</div>
+<div class="sx-feat" id="feat"></div>
+<div class="sx-head"><h2 class="sx-serif">單品</h2><span>每一樣都看得到正面和背面</span></div>
+<div class="sx-grid" id="grid"></div>
+</div></section>
 <section data-bs-version="5.1" class="footer5 cid-uVlg2sDnrU" once="footers" id="footer5-1d">
 
     
@@ -134,9 +149,16 @@
 <a class="cart-fab" href="cart.html">購物車<b data-cart-count style="display:none">0</b></a>
 <script src="assets/shop/products.js"></script>
 <script src="assets/shop/cart.js"></script>
+<script src="assets/shop/stage.js"></script>
 <script>
-var g=document.getElementById('grid'),E=Cart.esc;
-g.innerHTML=Cart.products.map(function(p){var out=p.stock===0;return '<div class="p-card"><a class="p-img" href="product.html?id='+E(p.id)+'"><img src="'+E(p.img)+'" alt="'+E(p.name)+'" loading="lazy"></a><div class="p-body"><span class="p-tag">'+E(p.tag||'')+'</span><h3 class="p-name"><a href="product.html?id='+E(p.id)+'">'+E(p.name)+'</a></h3><p class="p-short">'+E(p.short||'')+'</p><div class="p-row"><span class="p-price">'+Cart.money(p.price)+'</span><button class="s-btn" '+(out?'disabled':'')+' onclick="Cart.add(\''+E(p.id)+'\')">'+(out?'已售完':'加入購物車')+'</button></div></div></div>';}).join('');
+var E=Cart.esc,P=Cart.products;
+function btn(p){var out=p.stock===0;return '<button class="s-btn" '+(out?'disabled':'')+' onclick="Cart.add(\''+E(p.id)+'\')">'+(out?'已售完':'加入購物車')+'</button>';}
+var set=Cart.find('mg-set-spring');
+if(set){var sum=['mg-doorsticker','mg-hongbao','mg-sticker'].reduce(function(t,i){var x=Cart.find(i);return t+(x?x.price:0);},0);
+document.getElementById('feat').innerHTML='<a href="product.html?id='+E(set.id)+'" aria-label="'+E(set.name)+'">'+Stage(set.id)+'</a><div class="sx-feat-body"><div class="sx-eyebrow">'+E(set.tag||'')+'</div><h2 class="sx-serif">'+E(set.name)+'</h2><ul><li>門神門貼一對（A3）</li><li>門神紅包袋 6 入</li><li>門神小貼紙一對</li></ul><div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="sx-serif" style="font-size:34px;font-weight:700">'+Cart.money(set.price)+'</span>'+(sum>set.price?'<span class="sx-was">分開買 '+Cart.money(sum)+'</span>':'')+'</div><div>'+btn(set)+'</div></div>';}
+var n=0;
+document.getElementById('grid').innerHTML=P.filter(function(p){return p.id!=='mg-set-spring';}).map(function(p){n++;var u='product.html?id='+E(p.id);
+return '<article class="sx-card"><a href="'+u+'" aria-label="'+E(p.name)+'">'+Stage(p.id)+'</a><div class="sx-info"><div><div class="sx-no">'+('0'+n).slice(-2)+'・'+E(p.tag||'')+'</div><h3 class="sx-serif"><a href="'+u+'">'+E(p.name)+'</a></h3><div class="sx-spec">'+E(p.spec||p.short||'')+'</div></div><div class="sx-buy"><span class="sx-price sx-serif">'+Cart.money(p.price)+'</span>'+btn(p)+'</div></div></article>';}).join('');
 </script>
 </body>
 </html>
