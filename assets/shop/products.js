@@ -4,7 +4,7 @@
    id：英數代號，不可重複｜price：新台幣整數｜img：圖片路徑｜stock：庫存，0 = 售完 */
 window.SHOP_CONFIG = {
   // 結帳後端網址（Apps Script 網頁應用程式 /exec）。留空 = 結帳按鈕顯示「線上付款準備中」
-  checkoutUrl: '',
+  checkoutUrl: 'https://script.google.com/macros/s/AKfycbx9SMXtzkxRxREZoGzVlyyp8LqXEC31uKebeywzTIGSJ3YuEJx7-wd1jW19rM2FaG8/exec',
   // 開放的付款方式：'linepay'、'ecpay'（綠界信用卡／ATM）。後端要先設定好對應金鑰
   payMethods: ['linepay'],
   shipping: 80,          // 運費（後端 Code.gs 的 SHIPPING 要一致）
