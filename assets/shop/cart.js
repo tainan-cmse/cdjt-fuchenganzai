@@ -13,8 +13,8 @@
     return out;
   }
   function totals() {
-    var sub = 0, n = 0; lines().forEach(function (l) { sub += l.p.price * l.qty; n += l.qty; });
-    var ship = n === 0 ? 0 : (C.freeShippingOver && sub >= C.freeShippingOver ? 0 : (C.shipping || 0));
+    var sub = 0, n = 0, shipN = 0; lines().forEach(function (l) { sub += l.p.price * l.qty; n += l.qty; if (!l.p.noShip) shipN += l.qty; });
+    var ship = shipN === 0 ? 0 : (C.freeShippingOver && sub >= C.freeShippingOver ? 0 : (C.shipping || 0));
     return { count: n, sub: sub, ship: ship, total: sub + ship };
   }
   function add(id, q) {
