@@ -6,7 +6,7 @@ window.SHOP_CONFIG = {
   // 結帳後端網址（Apps Script 網頁應用程式 /exec）。留空 = 結帳按鈕顯示「線上付款準備中」
   checkoutUrl: 'https://script.google.com/macros/s/AKfycbx9SMXtzkxRxREZoGzVlyyp8LqXEC31uKebeywzTIGSJ3YuEJx7-wd1jW19rM2FaG8/exec',
   // 開放的付款方式：'newebpay'（藍新：信用卡、LINE Pay 等，依藍新後台啟用的方式）、'linepay'（LINE Pay 直連）、'ecpay'（綠界）。後端要先設定好對應金鑰
-  payMethods: ['newebpay'],
+  payMethods: ['linepay'],
   // 測試期間設 true：只有網址加 ?test=1 的購物車才看得到付款按鈕
   testOnly: true,
   shipping: 80,          // 運費（後端 Code.gs 的 SHIPPING 要一致）
