@@ -12,8 +12,8 @@ window.SHOP_CONFIG = {
   payMethods: ['linepay'],
   // 測試期間設 true：只有網址加 ?test=1 的購物車才看得到付款按鈕
   testOnly: true,
-  // 後端 Code.gs 換成 2026-12-25 版（會讀上面的運費設定、支援自取）並確認後才改成 true；false 時不開放付款，避免網頁和實收金額不同
-  backendReady: false,
+  // 後端 Code.gs 已是 2026-12-25 版（會讀上面的運費設定、支援自取，12/25 確認）。false 時不開放付款
+  backendReady: true,
   shipping: window.SHOP_SHIPPING.fee,
   freeShippingOver: window.SHOP_SHIPPING.freeOver,
   // 柑仔店自取：購物車和感謝頁顯示的取貨資訊
