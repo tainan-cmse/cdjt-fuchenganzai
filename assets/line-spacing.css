@@ -1,0 +1,18 @@
+/* 全站行距：中文內文 1.9、標題 1.4（原本商品頁 1.0、介紹頁 1.4～1.5，太擠） */
+.mbr-text,.mbr-section-subtitle,.item-subtitle,.mbr-text.display-7,.mbr-section-subtitle.display-7,.mbr-text.display-4,.item-subtitle.display-7{line-height:1.9}
+.mbr-section-title.display-1,.mbr-section-title.display-2{line-height:1.4}
+.mbr-section-title.display-5{line-height:1.6}
+/* 選物、商品、購物車、條款 */
+.shop-wrap p,.shop-wrap li,.shop-wrap dd,.shop-lead,.p-short,.note,.empty,.sx p,.sx-spec,.st-note,.dx-note{line-height:1.9}
+.shop-wrap h1,.shop-wrap h2,.shop-wrap h3,.p-name,.sx-feat-body h2,.sx-head h2,.sx-info h3{line-height:1.4}
+.c-line{line-height:1.6}
+.pd .p-tag{display:block;line-height:1.6;margin-bottom:.4rem}
+.pd h1{margin-bottom:.6rem}
+.pd .p-price{line-height:1.5;margin:0 0 1.2rem}
+.pd p{margin-bottom:1.6rem}
+.pd .qty{margin-bottom:.4rem}
+/* 個別補上：月餅頁大標、大女野台活動資訊、學工藝連結 */
+.text-primary,.mbr-section-title.display-7{line-height:1.5}
+.mbr-section-subtitle strong,.mbr-text strong,.mbr-section-title.display-7 strong{line-height:inherit}
+.s2-empty,.s2-empty a{line-height:1.9}
+.pd .s-btn{line-height:1.5;vertical-align:middle}
