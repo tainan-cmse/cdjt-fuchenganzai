@@ -2,6 +2,9 @@
    改這個檔案就好。注意：PRODUCTS_JSON 兩個標記中間必須是標準 JSON（欄位名稱和文字都用雙引號、最後一項後面不能有逗號），
    因為結帳後端會讀這一段來重新計價。
    id：英數代號，不可重複｜price：新台幣整數｜img：圖片路徑｜stock：庫存，0 = 售完 */
+// 運費設定：購物車和結帳後端都讀這一行，改這裡兩邊會一起變（必須是標準 JSON）。
+// fee：宅配運費｜freeOver：商品滿多少免運，0 = 不提供｜pickup：true = 開放柑仔店自取（不收運費）
+window.SHOP_SHIPPING = /*SHIPPING_JSON*/{"fee": 80, "freeOver": 590, "pickup": true}/*END_SHIPPING_JSON*/;
 window.SHOP_CONFIG = {
   // 結帳後端網址（Apps Script 網頁應用程式 /exec）。留空 = 結帳按鈕顯示「線上付款準備中」
   checkoutUrl: 'https://script.google.com/macros/s/AKfycbx9SMXtzkxRxREZoGzVlyyp8LqXEC31uKebeywzTIGSJ3YuEJx7-wd1jW19rM2FaG8/exec',
@@ -9,8 +12,16 @@ window.SHOP_CONFIG = {
   payMethods: ['linepay'],
   // 測試期間設 true：只有網址加 ?test=1 的購物車才看得到付款按鈕
   testOnly: true,
-  shipping: 80,          // 運費（後端 Code.gs 的 SHIPPING 要一致）
-  freeShippingOver: 1500 // 滿額免運，0 = 不提供（後端 FREE_SHIPPING_OVER 要一致）
+  // 後端 Code.gs 換成 2026-12-25 版（會讀上面的運費設定、支援自取）並確認後才改成 true；false 時不開放付款，避免網頁和實收金額不同
+  backendReady: false,
+  shipping: window.SHOP_SHIPPING.fee,
+  freeShippingOver: window.SHOP_SHIPPING.freeOver,
+  // 柑仔店自取：購物車和感謝頁顯示的取貨資訊
+  pickup: {
+    enabled: window.SHOP_SHIPPING.pickup,
+    place: '陳德聚堂（臺南市中西區永福路二段152巷20號）',
+    hours: '週四到週日 11:00–18:00，祭典和春節休館日除外'
+  }
 };
 window.SHOP_PRODUCTS = /*PRODUCTS_JSON*/[
   {"id": "mg-set-spring", "name": "春節門神組", "price": 299, "img": "assets/shop/img/scene/setspring.jpg", "tag": "春節限定", "short": "門貼一對＋紅包袋 11 個＋小貼紙一對，比分開買省 70 元。", "desc": "過年三件一次備齊：A3 門神門貼一對、門神紅包袋 11 個（鬱壘、神荼各 5 個，雙門神 1 個）、5 × 7 cm 小貼紙一對。陳玉峰 1961 年原筆，2025 年修護後重現。", "stock": 50, "spec": "門貼＋紅包袋 11 個＋小貼紙"},

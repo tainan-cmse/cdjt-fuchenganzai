@@ -123,3 +123,12 @@
 .st-flat{margin:14px 0 0}.st-flat img,.pd .st-flat img{display:block;width:100%;height:auto;border-radius:10px}
 .st-flat figcaption{font-size:.85rem;color:#6B5A48;margin-top:.5rem;line-height:1.7}
 .st-note{font-size:.8rem;color:#6B5A48;margin:.6rem 0 0}
+/* 購物車：取貨方式 */
+.dlv{border:0;padding:0;margin:0 0 1rem;min-width:0}
+.dlv legend{font-size:.95rem;font-weight:700;margin:0 0 .5rem;float:none;width:auto}
+.box .dlv-opt{display:flex;gap:.7rem;align-items:flex-start;border:1px solid #d8cfbf;border-radius:8px;padding:.7rem .8rem;margin:0 0 .5rem;cursor:pointer;color:#2b2520;font-size:1rem}
+.box .dlv-opt input{width:1.15rem;height:1.15rem;flex:none;margin:.3rem 0 0;padding:0;accent-color:#a4302a}
+.dlv-opt small{display:block;font-size:.85rem;color:#6b6157}
+.dlv-opt:has(input:checked){border-color:#a4302a;background:#fdf6f1}
+.dlv-info{font-size:.9rem;line-height:1.7;color:#4a3d31;background:#faf7f0;border-radius:8px;padding:.7rem .8rem;margin:0 0 1rem}
+.box [hidden]{display:none}

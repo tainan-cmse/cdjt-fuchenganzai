@@ -27,7 +27,7 @@
   
   
 
-  <link rel="stylesheet" href="assets/shop/shop.css?v=2026122503">
+  <link rel="stylesheet" href="assets/shop/shop.css?v=2026122510">
 <link rel="stylesheet" href="assets/nav-submenu.css?v=20261224">
 <link rel="stylesheet" href="assets/line-spacing.css?v=20261225">
 </head>
@@ -135,10 +135,11 @@
     <input name="animation" type="hidden">
   
 <a class="cart-fab" href="cart.html">購物車<b data-cart-count style="display:none">0</b></a>
-<script src="assets/shop/products.js?v=2026122503"></script>
-<script src="assets/shop/cart.js?v=2026122503"></script>
+<script src="assets/shop/products.js?v=2026122510"></script>
+<script src="assets/shop/cart.js?v=2026122510"></script>
 <script>
-var no=new URLSearchParams(location.search).get('no');
+var qs=new URLSearchParams(location.search),no=qs.get('no'),PK=Cart.config.pickup||{};
+if(qs.get('pickup')==='1')document.getElementById('tmsg').innerHTML='你選了柑仔店自取。商品備好後我們會通知你，收到通知再來取貨。<br>取貨地點：'+Cart.esc(PK.place)+'<br>開放時間：'+Cart.esc(PK.hours);
 if(no){document.getElementById('tno').innerHTML='訂單編號：<b>'+Cart.esc(no)+'</b>';
  try{if(localStorage.getItem('cdjt_last_paid')!==no){Cart.clear();localStorage.setItem('cdjt_last_paid',no);}}catch(e){}}
 </script>

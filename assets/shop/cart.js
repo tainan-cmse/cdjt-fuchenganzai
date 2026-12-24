@@ -12,9 +12,9 @@
     Object.keys(c).forEach(function (id) { var p = find(id); if (p && c[id] > 0) out.push({ p: p, qty: c[id] }); });
     return out;
   }
-  function totals() {
+  function totals(delivery) {   // delivery：'pickup' = 柑仔店自取，不收運費；其他 = 宅配
     var sub = 0, n = 0, shipN = 0; lines().forEach(function (l) { sub += l.p.price * l.qty; n += l.qty; if (!l.p.noShip) shipN += l.qty; });
-    var ship = shipN === 0 ? 0 : (C.freeShippingOver && sub >= C.freeShippingOver ? 0 : (C.shipping || 0));
+    var ship = shipN === 0 || delivery === 'pickup' ? 0 : (C.freeShippingOver && sub >= C.freeShippingOver ? 0 : (C.shipping || 0));
     return { count: n, sub: sub, ship: ship, total: sub + ship };
   }
   function add(id, q) {

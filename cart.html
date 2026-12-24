@@ -27,7 +27,7 @@
   
   
 
-  <link rel="stylesheet" href="assets/shop/shop.css?v=2026122503">
+  <link rel="stylesheet" href="assets/shop/shop.css?v=2026122510">
 <link rel="stylesheet" href="assets/nav-submenu.css?v=20261224">
 <link rel="stylesheet" href="assets/line-spacing.css?v=20261225">
 </head>
@@ -132,21 +132,33 @@
     <input name="animation" type="hidden">
   
 <a class="cart-fab" href="cart.html">購物車<b data-cart-count style="display:none">0</b></a>
-<script src="assets/shop/products.js?v=2026122503"></script>
-<script src="assets/shop/cart.js?v=2026122503"></script>
+<script src="assets/shop/products.js?v=2026122510"></script>
+<script src="assets/shop/cart.js?v=2026122510"></script>
 <script>
-var E=Cart.esc,C=Cart.config,cv=document.getElementById('cv');
-function render(){var L=Cart.lines(),t=Cart.totals();
+var E=Cart.esc,C=Cart.config,PK=C.pickup||{},cv=document.getElementById('cv');
+var DV='home';   // 取貨方式：home 宅配、pickup 柑仔店自取
+var PM=C.payMethods||['ecpay'],ready=!!C.checkoutUrl&&C.backendReady!==false&&PM.length>0&&(!C.testOnly||/[?&]test=1/.test(location.search));
+function render(){var L=Cart.lines();
 if(!L.length){cv.innerHTML='<div class="empty">購物車是空的。<br><br><a class="s-btn" href="shop.html">去逛逛</a></div>';return;}
 var rows=L.map(function(l){return '<div class="c-line"><img src="'+E(l.p.img)+'" alt=""><div><a href="product.html?id='+E(l.p.id)+'"><b>'+E(l.p.name)+'</b></a><br><small>'+Cart.money(l.p.price)+'</small><br><span class="qty"><button onclick="Cart.setQty(\''+E(l.p.id)+'\','+(l.qty-1)+');render()">−</button><span>'+l.qty+'</span><button onclick="Cart.setQty(\''+E(l.p.id)+'\','+(l.qty+1)+');render()">+</button></span><br><button class="rm" onclick="Cart.setQty(\''+E(l.p.id)+'\',0);render()">移除</button></div><b>'+Cart.money(l.p.price*l.qty)+'</b></div>';}).join('');
-var freeNote=C.freeShippingOver&&t.ship>0?'<div class="note">再買 '+Cart.money(C.freeShippingOver-t.sub)+' 就免運</div>':'';
-var PM=C.payMethods||['ecpay'];var ready=!!C.checkoutUrl&&PM.length>0&&(!C.testOnly||/[?&]test=1/.test(location.search));
-cv.innerHTML='<div class="cart-layout"><div>'+rows+'</div><div class="box"><div class="sum-row"><span>小計</span><span>'+Cart.money(t.sub)+'</span></div><div class="sum-row"><span>運費</span><span>'+(t.ship?Cart.money(t.ship):'免運')+'</span></div>'+freeNote+'<div class="sum-row total"><span>總計</span><span>'+Cart.money(t.total)+'</span></div>'+
-'<form id="co" onsubmit="return checkout(event)"><label>收件人姓名</label><input name="name" required autocomplete="name"><label>手機</label><input name="phone" required inputmode="tel" pattern="09[0-9]{8}" placeholder="0912345678" autocomplete="tel"><label>Email（寄訂單確認）</label><input name="email" type="email" required autocomplete="email"><label>收件地址</label><input name="address" required autocomplete="street-address"><label>備註</label><textarea name="note" rows="2"></textarea>'+
-(ready?PM.map(function(m){return '<p style="margin-top:.8rem"><button class="s-btn'+(m==='linepay'?' lp':'')+'" style="width:100%" name="pay" value="'+m+'">'+({linepay:'用 LINE Pay 付款',newebpay:'前往付款（信用卡／LINE Pay 等）'}[m]||'信用卡／ATM 付款')+'</button></p>';}).join(''):'<p style="margin-top:1rem"><button class="s-btn" style="width:100%" disabled>線上付款準備中</button></p>')+'<div class="note">'+'送出訂單表示你同意<a href="policy.html#terms">服務條款</a>和<a href="policy.html#privacy">隱私權條款</a>。<br>'+(ready?'按下後會轉到付款頁面，本站不會經手你的卡號或帳戶。':'LINE Pay 付款開通後即可在此付款。')+'</div></form></div></div>';}
-function checkout(e){e.preventDefault();if(!C.checkoutUrl)return false;var f=e.target,d={};new FormData(f).forEach(function(v,k){d[k]=v;});d.pay=(e.submitter&&e.submitter.value)||PM[0];
+var dlv=PK.enabled?'<fieldset class="dlv"><legend>取貨方式</legend>'+
+'<label class="dlv-opt"><input type="radio" name="dlv" value="home" onchange="setDelivery(this.value)"'+(DV==='home'?' checked':'')+'><span><b>宅配到府</b><small>運費 '+Cart.money(C.shipping)+(C.freeShippingOver?'，商品滿 '+Cart.money(C.freeShippingOver)+' 免運':'')+'</small></span></label>'+
+'<label class="dlv-opt"><input type="radio" name="dlv" value="pickup" onchange="setDelivery(this.value)"'+(DV==='pickup'?' checked':'')+'><span><b>柑仔店自取</b><small>免運費，到陳德聚堂取貨</small></span></label></fieldset>'+
+'<div class="dlv-info" id="pkinfo">取貨地點：'+E(PK.place)+'<br>開放時間：'+E(PK.hours)+'<br>商品備好後我們會通知你，收到通知再來取貨。</div>':'';
+cv.innerHTML='<div class="cart-layout"><div>'+rows+'</div><div class="box">'+dlv+'<div class="sum-row"><span>小計</span><span id="s-sub"></span></div><div class="sum-row"><span>運費</span><span id="s-ship"></span></div><div class="note" id="s-free"></div><div class="sum-row total"><span>總計</span><span id="s-total"></span></div>'+
+'<form id="co" onsubmit="return checkout(event)"><label id="l-name" for="f-name">收件人姓名</label><input id="f-name" name="name" required autocomplete="name"><label for="f-phone">手機</label><input id="f-phone" name="phone" required inputmode="tel" pattern="09[0-9]{8}" placeholder="0912345678" autocomplete="tel"><label for="f-email">Email（寄訂單確認）</label><input id="f-email" name="email" type="email" required autocomplete="email"><div id="f-addr"><label for="f-address">收件地址</label><input id="f-address" name="address" required autocomplete="street-address"></div><label for="f-note">備註</label><textarea id="f-note" name="note" rows="2"></textarea>'+
+(ready?PM.map(function(m){return '<p style="margin-top:.8rem"><button class="s-btn'+(m==='linepay'?' lp':'')+'" style="width:100%" name="pay" value="'+m+'">'+({linepay:'用 LINE Pay 付款',newebpay:'前往付款（信用卡／LINE Pay 等）'}[m]||'信用卡／ATM 付款')+'</button></p>';}).join(''):'<p style="margin-top:1rem"><button class="s-btn" style="width:100%" disabled>線上付款準備中</button></p>')+'<div class="note">'+'送出訂單表示你同意<a href="policy.html#terms">服務條款</a>和<a href="policy.html#privacy">隱私權條款</a>。<br>'+(ready?'按下後會轉到付款頁面，本站不會經手你的卡號或帳戶。':'LINE Pay 付款開通後即可在此付款。')+'</div></form></div></div>';
+update();}
+/* 切換取貨方式只更新金額和欄位，不重畫表單，已經填的資料會留著 */
+function update(){var t=Cart.totals(DV),pk=DV==='pickup',g=function(id){return document.getElementById(id);};
+g('s-sub').textContent=Cart.money(t.sub);g('s-ship').textContent=t.ship?Cart.money(t.ship):(pk?'自取免運':'免運');g('s-total').textContent=Cart.money(t.total);
+g('s-free').textContent=C.freeShippingOver&&t.ship>0?'再買 '+Cart.money(C.freeShippingOver-t.sub)+' 就免運':'';g('s-free').hidden=!g('s-free').textContent;
+g('l-name').textContent=pk?'取貨人姓名':'收件人姓名';g('f-addr').hidden=pk;g('f-address').disabled=pk;if(g('pkinfo'))g('pkinfo').hidden=!pk;}
+function setDelivery(v){DV=v==='pickup'&&PK.enabled?'pickup':'home';update();}
+function checkout(e){e.preventDefault();if(!ready)return false;var f=e.target,d={};new FormData(f).forEach(function(v,k){d[k]=v;});d.pay=(e.submitter&&e.submitter.value)||PM[0];
+d.delivery=DV;d.total=Cart.totals(DV).total;
 d.items=Cart.lines().map(function(l){return{id:l.p.id,qty:l.qty};});
-/* 送到後端：後端依商品代號重新計價，再轉到金流付款頁 */
+/* 送到後端：後端依商品代號和取貨方式重新計價，和 d.total（畫面上的總計）不同就不成立訂單，相同才轉到金流付款頁 */
 var form=document.createElement('form');form.method='POST';form.action=C.checkoutUrl;
 var i=document.createElement('input');i.type='hidden';i.name='order';i.value=JSON.stringify(d);form.appendChild(i);document.body.appendChild(form);form.submit();return false;}
 render();
