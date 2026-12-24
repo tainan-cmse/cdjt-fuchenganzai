@@ -104,3 +104,15 @@
 .sx-pills a:hover{background:#EBE2D3;color:#221C17}
 @media(max-width:560px){.dx-stage{zoom:.7}.dx section,.dx>section{padding-left:16px!important;padding-right:16px!important}.dx h1{font-size:40px!important}}
 .dx section{background-color:transparent}
+/* 購物須知與條款 */
+.policy{max-width:760px;line-height:1.9}
+.policy h2{font-size:1.35rem;font-weight:700;margin:3rem 0 1rem;padding-top:1.5rem;border-top:1px solid #e0d6c5;scroll-margin-top:5rem}
+.policy h3{font-size:1.02rem;font-weight:700;margin:1.5rem 0 .4rem}
+.policy ul,.policy ol{padding-left:1.4rem;margin:0 0 1rem}
+.policy p,.policy li,.policy dd{line-height:1.9}
+.policy a{color:#a4302a;text-decoration:underline}
+.policy dl{display:grid;grid-template-columns:6em 1fr;gap:.35rem 1rem;margin:0 0 1rem}
+.policy dt{color:#6b6157;font-weight:400}.policy dd{margin:0}
+.policy-nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+.policy-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;justify-content:flex-end;font-size:.9rem;margin:.6rem 0 0}
+.policy-links a{color:inherit;text-decoration:underline}
