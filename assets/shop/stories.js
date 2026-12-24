@@ -1,4 +1,5 @@
-/* 門神系列導購：每件商品一句話（一直都在）＋一小段故事（到 from 那天才公開）
+/* 門神系列導購：每件商品一句話和故事開頭（一直都在）＋後面的故事（到 from 那天才公開）
+   故事開頭預設是 text 的第一句，tease: 2 就是先放兩句
    要改開放日期或文字，改這個檔就好。日期以臺灣時間計算。 */
 window.COURSE = {
   accupass: '',                  // 貼上 Accupass 活動或主辦頁網址，全站課程按鈕就直接連過去、改成「我要報名」
@@ -14,7 +15,7 @@ window.STORIES = {
     text: '1961 年春，陳德聚堂重修完成，陳玉峰以派下子孫的身分，為自家宗祠畫下壁畫與門神。三年後他病逝，這些畫成了他留在世上的最後作品。門上、紅包、隨身小物，讓這對門神陪一家人過年。', alt: '神荼腰間的獸面與佩劍'},
   'mg-doorsticker': {from: '2027-01-04', hook: '在中門站了二十一年，再一次回到門上。', title: '紅漆下的二十七年',
     text: '門神畫好後，只在中門站了二十一年。1982 年整修時刷上紅漆，1997 年卸下，在庫房裡待了二十七年才送去修護。門神本來就該在門上，這一次，換你家的門。', alt: '鬱壘面容'},
-  'mg-ribbon': {from: '2027-01-08', hook: '門神腰間有個結，你的門把上也有一個。', title: '腰間的那個結',
+  'mg-ribbon': {from: '2027-01-08', tease: 2, hook: '門神腰間有個結，你的門把上也有一個。', title: '腰間的那個結',
     text: '看門神，別只看臉。鬱壘腰間繫著一個結，帶子順著衣甲垂下來，墨線流暢俐落。飄帶上端也留了打結的位置，綁在門把、包包或禮盒上，一條「出入平安」，一條「吉祥如意」。', alt: '鬱壘腰間的繩結'},
   'mg-folder': {from: '2027-01-11', hook: '修好了，六十多年的痕跡還在。', title: '修復，不是變新',
     text: '這次修護只有清潔、除紅漆、加固和上保護漆，沒有補彩，也沒有重繪。畫面上還看得到裂痕與磨損，那是門神六十多年的經歷。一面神荼、一面鬱壘，把兩扇門帶到書桌上。', alt: '神荼的手與木板接縫'},
@@ -37,8 +38,10 @@ window.STORIES = {
     latest: function () { return Object.keys(S).filter(function (k) { var p = Cart.find(k); return S[k].from <= today && p && !p.hidden; }).sort(function (a, b) { return S[a].from < S[b].from ? 1 : -1; })[0]; },
     block: function (id, onShop) {
       var s = S[id], p = Cart.find(id); if (!s || !p) return '';
-      if (s.from > today) { var d = s.from.split('-'); return onShop ? '' : '<p class="sy-soon">這件商品的故事，' + (+d[1]) + ' 月 ' + (+d[2]) + ' 日公開。</p>'; }
-      return '<section class="sy"><img src="' + img(id) + '" alt="' + E(s.alt) + '" loading="lazy"><div class="sy-body"><div class="sx-eyebrow">' + (onShop ? '最新的門神故事' : '門神故事') + '</div><h2 class="sx-serif">' + E(s.title) + '</h2><p>' + E(s.text) + '</p><div class="sy-act">' + (onShop ? '<a class="s-btn" href="product.html?id=' + E(id) + '">看' + E(p.name.replace(/（.*）/, '')) + '</a>' : buy(id)) + '</div></div></section>';
+      var later = s.from > today, d = s.from.split('-');
+      if (later && onShop) return '';
+      var text = later ? s.text.match(/[^。]+。/g).slice(0, s.tease || 1).join('') : s.text;
+      return '<section class="sy"><img src="' + img(id) + '" alt="' + E(s.alt) + '" loading="lazy"><div class="sy-body"><div class="sx-eyebrow">' + (onShop ? '最新的門神故事' : '門神故事') + '</div><h2 class="sx-serif">' + E(s.title) + '</h2><p>' + E(text) + '</p>' + (later ? '<p class="sy-soon">後面的故事，' + (+d[1]) + ' 月 ' + (+d[2]) + ' 日接著說。</p>' : '') + '<div class="sy-act">' + (onShop ? '<a class="s-btn" href="product.html?id=' + E(id) + '">看' + E(p.name.replace(/（.*）/, '')) + '</a>' : buy(id)) + '</div></div></section>';
     },
     course: function () { return '<section class="sy-course"><div><h2 class="sx-serif">' + E(C.title) + '</h2><p>' + E(C.text) + '</p></div>' + this.courseBtn('s-btn') + '</section>'; },
     courseBtn: function (cls) { return C.accupass ? '<a class="' + cls + '" href="' + E(C.accupass) + '" target="_blank" rel="noopener">我要報名</a>' : '<a class="' + cls + '" href="' + E(C.page) + '">' + E(C.btn) + '</a>'; }

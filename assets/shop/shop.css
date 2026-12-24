@@ -141,7 +141,7 @@
 .sy h2{margin:0;font-size:30px;font-weight:900;line-height:1.4;color:#221C17}
 .sy p{margin:0;font-size:17px;line-height:1.9;color:#4A3D31;max-width:32em}
 .sy-act{margin-top:8px}
-.sy-soon{margin:48px 0 0;padding-top:20px;border-top:1px solid #DED2BF;color:#6B5A48;font-size:15px}
+.sy p.sy-soon{color:#8E1A17;font-size:15px}
 .sy-course{background:#8E1A17;color:#F5EFE4;padding:36px 48px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-top:56px}
 .sy-course h2{margin:0 0 6px;font-size:26px;font-weight:900;line-height:1.4;color:#F5EFE4}
 .sy-course p{margin:0;font-size:16px;line-height:1.9;color:#F3E3C3}
