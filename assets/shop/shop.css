@@ -116,3 +116,10 @@
 .policy-nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
 .policy-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;justify-content:flex-end;font-size:.9rem;margin:.6rem 0 0}
 .policy-links a{color:inherit;text-decoration:underline}
+/* 商品情境圖 */
+.st-photo{aspect-ratio:4/3;overflow:hidden;background:#EBE2D3}
+.st-photo img,.pd .st-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.sx-feat>a{display:block;min-height:100%}.sx-feat .st-photo{height:100%;min-height:300px}
+.st-flat{margin:14px 0 0}.st-flat img,.pd .st-flat img{display:block;width:100%;height:auto;border-radius:10px}
+.st-flat figcaption{font-size:.85rem;color:#6B5A48;margin-top:.5rem;line-height:1.7}
+.st-note{font-size:.8rem;color:#6B5A48;margin:.6rem 0 0}
