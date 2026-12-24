@@ -12,5 +12,5 @@
   };
   window.Stage = function (id) { var s = S[id]; return s ? '<div class="st-photo"><img src="' + D + s[0] + '.jpg" width="1600" height="1200" alt="' + s[1] + '" loading="lazy"></div>' : ''; };
   // 商品頁：情境圖下面再放正反面
-  window.StageMore = function (id) { var s = S[id]; if (!s) return ''; return (s[2] ? '<figure class="st-flat"><img src="' + D + s[0] + '_flat.jpg" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[2] + '</figcaption></figure>' : '') + '<p class="st-note">商品圖為電腦模擬，實際顏色與大小以收到的商品為準。</p>'; };
+  window.StageMore = function (id) { var s = S[id]; if (!s) return ''; return (s[2] ? '<figure class="st-flat"><img src="' + D + s[0] + '_flat.jpg" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[2] + '</figcaption></figure>' : '') + '<p class="st-note">實際顏色與大小以收到的商品為準。</p>'; };
 })();
