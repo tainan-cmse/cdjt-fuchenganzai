@@ -156,3 +156,5 @@
 .sx-feat .st-photo{aspect-ratio:auto;width:100%;position:relative}.sx-feat .st-photo img{position:absolute;inset:0}
 .sx-card{display:flex;flex-direction:column}.sx-info{flex:1;flex-direction:column;flex-wrap:nowrap;align-items:stretch}
 .sx-buy{justify-content:space-between}
+.sx-sets{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin-bottom:72px}
+.sx-sets .sx-was{display:block;white-space:nowrap;margin-top:2px}.sx-sets .s-btn{white-space:nowrap;flex:none}

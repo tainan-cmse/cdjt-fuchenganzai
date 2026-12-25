@@ -8,6 +8,13 @@ window.COURSE = {
   text: '2027 第二季課程，1 月到 4 月在陳德聚堂正殿上課，課程陸續公布中。',
   btn: '看第二季課程'
 };
+/* 還沒有故事的商品，只放一句話 */
+window.HOOKS = {
+  'mg-omamori': '一面鬱壘、一面神荼，兄弟倆跟你出門。',
+  'mg-set-safe': '出門帶一個，門把上綁一對。',
+  'mg-set-desk': '把兩扇門帶到書桌上。',
+  'mg-set-all': '門上、桌上、身上，都有他們。'
+};
 window.STORIES = {
   'mg-scratchcard': {from: '2026-12-28', hook: '兩扇門關上，兄弟才站在一起。', title: '守門的兄弟',
     text: '神荼、鬱壘是傳說中看守鬼門的兄弟，作惡的鬼魅闖進來，就捉去餵白虎。自古以來，人們把他們畫在門上守護家宅。中門關上時，兩位才並肩站在一起，明信片留下的就是這一刻。', alt: '鬱壘與神荼並立'},
@@ -48,10 +55,10 @@ window.BITS = [
   function img(id) { return 'assets/shop/img/story/story-' + {'mg-scratchcard': 'scratchcard', 'mg-set-spring': 'set', 'mg-doorsticker': 'doorsticker', 'mg-ribbon': 'ribbon', 'mg-folder': 'folder', 'mg-hongbao': 'hongbao', 'mg-sticker': 'sticker'}[id] + '.jpg'; }
   function buy(id) { var p = Cart.find(id); if (!p) return ''; return p.stock === 0 ? '<button class="s-btn" disabled>已售完</button>' : '<button class="s-btn" onclick="Cart.add(\'' + E(id) + '\')">加入購物車</button>'; }
   window.Story = {
-    hook: function (id) { return S[id] ? '<div class="sy-hook sx-serif">' + E(S[id].hook) + '</div>' : ''; },
+    hook: function (id) { var t = S[id] ? S[id].hook : window.HOOKS[id]; return t ? '<div class="sy-hook sx-serif">' + E(t) + '</div>' : ''; },
     // 隨機一句：先洗牌再一句一句發，同一個人連看幾件商品不會看到重複的
     bit: function (id) {
-      if (!S[id]) return '';
+      if (!S[id] && !window.HOOKS[id]) return '';
       var n = window.BITS.length, k = 'cdjtBits', q = [], i, j, t;
       try { q = JSON.parse(sessionStorage.getItem(k)) || []; } catch (e) {}
       q = q.filter(function (x) { return x >= 0 && x < n; });
