@@ -24,6 +24,22 @@ window.STORIES = {
   'mg-sticker': {from: '2027-01-18', hook: '紅漆底下，藏了四十多年的臉。', title: '紅漆下的臉',
     text: '紅漆很厚，底下的彩繪很脆弱。修復師把溶劑調成凝膠敷在漆面，等三到五個小時以上，紅漆才開始軟化，神荼的臉才慢慢露出來。貼在筆電或筆記本上，每天都看得到。', alt: '神荼面容'}
 };
+/* 商品頁說明下面的門神短句：每開一頁隨機放一句，全部輪過才會重複。要增刪直接改這裡。
+   出處：修護結案報告書、文資處新聞稿、門神論文（見「讀門神/發文圖卡/標題清單.md」）。不要寫到上面 STORIES 還沒公開的內容 */
+window.BITS = [
+  '神荼唸「申舒」，鬱壘唸「鬱律」。是最早有名字的一對門神。',
+  '大家熟悉的秦叔寶、尉遲恭，其實是神荼、鬱壘的後輩。',
+  '門神最早的樣子，是掛在門邊的兩塊桃木板。',
+  '小說《封神演義》裡的神荼是藍臉獠牙，陳玉峰把他畫成了人的臉。',
+  '看鬍鬚就認得陳玉峰：從下巴往外，一根一根畫，尾端散開。',
+  '原作每扇高約 2.6 公尺，比一個大人高出一大截。',
+  '原作上沒有簽名。認出是陳玉峰畫的，靠的是一張六十多年前的收據。',
+  '陳玉峰 15 歲開始靠畫畫賺錢，畫這一對時 61 歲。',
+  '盔甲上亮亮的地方，原作貼的是金箔。',
+  '守中門的是武將，兩旁側門請的是文官。陳德聚堂的文官門神叫「晉爵」。',
+  '這一對門神，2024 年指定為臺南市一般古物。',
+  '陳玉峰 1961 年原筆，2025 年修護後重現。'
+];
 (function () {
   var E = Cart.esc, C = window.COURSE, S = window.STORIES;
   var today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
@@ -33,6 +49,17 @@ window.STORIES = {
   function buy(id) { var p = Cart.find(id); if (!p) return ''; return p.stock === 0 ? '<button class="s-btn" disabled>已售完</button>' : '<button class="s-btn" onclick="Cart.add(\'' + E(id) + '\')">加入購物車</button>'; }
   window.Story = {
     hook: function (id) { return S[id] ? '<div class="sy-hook sx-serif">' + E(S[id].hook) + '</div>' : ''; },
+    // 隨機一句：先洗牌再一句一句發，同一個人連看幾件商品不會看到重複的
+    bit: function (id) {
+      if (!S[id]) return '';
+      var n = window.BITS.length, k = 'cdjtBits', q = [], i, j, t;
+      try { q = JSON.parse(sessionStorage.getItem(k)) || []; } catch (e) {}
+      q = q.filter(function (x) { return x >= 0 && x < n; });
+      if (!q.length) { for (i = 0; i < n; i++) q.push(i); for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = q[i]; q[i] = q[j]; q[j] = t; } }
+      t = q.pop();
+      try { sessionStorage.setItem(k, JSON.stringify(q)); } catch (e) {}
+      return '<p class="sy-bit">' + E(window.BITS[t]) + '</p>';
+    },
     open: function (id) { return !!S[id] && S[id].from <= today; },
     // 最新一篇（選物頁用）
     latest: function () { return Object.keys(S).filter(function (k) { var p = Cart.find(k); return S[k].from <= today && p && !p.hidden; }).sort(function (a, b) { return S[a].from < S[b].from ? 1 : -1; })[0]; },
