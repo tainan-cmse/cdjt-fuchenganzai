@@ -41,6 +41,7 @@
   .s2-info p{line-height:1.95;max-width:40em;margin:0 auto 1rem}
   .s2-courses{background:#fff;padding:4rem 0 3rem}
   .s2-courses .item-img img{aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+  .s2-courses .planned .item-img img{aspect-ratio:4/5;object-position:center}
   .s2-courses .item-title{font-size:1.25rem}
   .s2-courses .btn[aria-disabled=true]{opacity:.55;pointer-events:none}
   .s2-empty{max-width:34em;margin:1.5rem auto 0;text-align:center;padding:2.2rem 1.4rem;border:1px dashed #cdbfa8;background:#faf7f1;line-height:1.9}
@@ -211,6 +212,10 @@ const SIGNUP_LINKS = {                                             // 課程編�
   // '20261209-ab12': 'https://www.accupass.com/event/xxxx',
 };
 
+const PLANNED = [                                                  // 還沒定日期的預告；試算表有同關鍵字的正式課程公開後，預告自動消失
+  { title: '看懂門神', key: '門神', when: '2027 第二季｜日期、老師確認中', img: 'assets/images/learn2027-menshen.jpg',
+    alt: '看懂門神 mn̂g-sîn，陳德聚堂 2027 第二季門神課', intro: '認識陳德聚堂中門上的兩位門神：神荼、鬱壘。日期、老師與報名方式確認後，會更新在這裡。' },
+];
 (function () {
   const list = document.getElementById('s2-list'), empty = document.getElementById('s2-empty');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -219,6 +224,16 @@ const SIGNUP_LINKS = {                                             // 課程編�
   const driveId = u => { const m = String(u).match(/\/d\/([\w-]+)/) || String(u).match(/id=([\w-]+)/); return m ? m[1] : ''; };
   const inSeason = c => dates(c).some(d => d >= SEASON_FROM && d <= SEASON_TO);
 
+  const planned = cs => PLANNED.filter(p => !cs.some(c => String(c.title).includes(p.key))).map(p => `<div class="item planned features-image col-12 col-md-6 col-lg-4"><div class="item-wrapper">
+        <div class="item-img"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></div>
+        <div class="item-content">
+          <h5 class="item-title mbr-fonts-style display-5"><strong>${esc(p.title)}</strong></h5>
+          <h6 class="item-subtitle mbr-fonts-style mt-1 display-7"><em>${esc(p.when)}</em></h6>
+          <p class="mbr-text mbr-fonts-style mt-3 display-4">${esc(p.intro)}</p>
+        </div>
+        <div class="mbr-section-btn item-footer mt-2"><a class="btn btn-primary item-btn display-7" aria-disabled="true">報名即將開放</a></div>
+      </div></div>`).join('');
+  list.innerHTML = planned([]);
   fetch(ENDPOINT + '?action=list').then(r => r.json()).then(out => {
     const cs = (out && out.courses || [])
       .filter(c => !HIDE_IDS.includes(c.id) && REQUIRED.every(k => String(c[k] || '').trim()) && inSeason(c))
@@ -242,7 +257,7 @@ const SIGNUP_LINKS = {                                             // 課程編�
           ? `<a href="${esc(link)}" class="btn btn-primary item-btn display-7" target="_blank">報名去</a>`
           : `<a class="btn btn-primary item-btn display-7" aria-disabled="true">報名即將開放</a>`}</div>
       </div></div>`;
-    }).join('');
+    }).join('') + planned(cs);
   }).catch(() => {});
 })();
 
