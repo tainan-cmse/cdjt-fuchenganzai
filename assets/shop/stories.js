@@ -10,6 +10,7 @@ window.COURSE = {
 };
 /* 還沒有故事的商品，只放一句話 */
 window.HOOKS = {
+  'mg-sticker-tw': '守門守了兩千年，也想說句心裡話。',
   'mg-omamori': '一面鬱壘、一面神荼，兄弟倆跟你出門。',
   'mg-set-safe': '出門帶一個，門把上綁一對。',
   'mg-set-desk': '把兩扇門帶到書桌上。',
