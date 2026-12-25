@@ -213,6 +213,9 @@ const HIDE_IDS = [];                                               // 不公開�
 const TITLE_OVERRIDES = {                                          // 課程編號 → 網站上顯示的名稱（不改試算表）
   'C20261214-DCA0': 'jazz之夜',
 };
+const DATE_OVERRIDES = {                                           // 課程編號 → 網站上顯示的日期（不改試算表）
+  'C20261214-3FCB': '2027-02-13',   // 東寧史背後的府城廟宇，原填 2/20，ewen 12/25 改 2/13
+};
 const SIGNUP_LINKS = {                                             // 課程編號 → Accupass 報名網址
   // '20261209-ab12': 'https://www.accupass.com/event/xxxx',
 };
@@ -241,6 +244,7 @@ const PLANNED = [                                                  // 還沒定�
   list.innerHTML = planned([]);
   fetch(ENDPOINT + '?action=list').then(r => r.json()).then(out => {
     const cs = (out && out.courses || [])
+      .map(c => DATE_OVERRIDES[c.id] ? Object.assign({}, c, { date: DATE_OVERRIDES[c.id], sessionText: '' }) : c)
       .filter(c => !HIDE_IDS.includes(c.id) && REQUIRED.every(k => String(c[k] || '').trim()) && inSeason(c))
       .sort((a, b) => (dates(a)[0] || '').localeCompare(dates(b)[0] || ''));
     if (!cs.length) return;
