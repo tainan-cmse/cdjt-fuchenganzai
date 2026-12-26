@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>陳德聚堂進駐備忘錄填寫單</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:#2b2622;font:17px/1.7 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 80px}.top h1{font-size:26px;line-height:1.35;margin:0 0 6px;color:#7a2a1e}.top p{margin:0 0 20px;color:#5d554d}
+fieldset{border:1px solid #d9d1c3;border-radius:8px;background:#fffdf9;margin:0 0 18px;padding:16px 18px 20px}legend{font-weight:600;padding:0 8px;color:#7a2a1e}
+label{display:block;margin:12px 0 0;font-size:16px}label small{color:#6f665c}input,textarea,select{width:100%;font:inherit;padding:9px 11px;margin-top:4px;border:1px solid #b9ae9d;border-radius:6px;background:#fff;color:inherit}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid #d9a441;outline-offset:1px}.ym{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}.ym input{width:58px;padding:9px 6px;text-align:center;margin:0}
+button{font:inherit;font-weight:600;padding:11px 20px;border:0;border-radius:6px;background:#7a2a1e;color:#fff;cursor:pointer}button.alt{background:#fff;color:#7a2a1e;border:1px solid #7a2a1e}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.err{color:#a11;font-weight:600;min-height:1.7em;margin:10px 0 0}.bad{border-color:#a11;background:#fff3f1}[hidden]{display:none!important}
+.note{border-top:1px solid #d9d1c3;margin-top:14px;padding-top:10px}.note button{padding:6px 14px;margin-top:6px}#doc[contenteditable=true]{outline:3px solid #d9a441}
+#doc td .v:empty::before{content:""}
+</style></head><body><main>
+<div class="top"><h1>陳德聚堂進駐合作備忘錄填寫單</h1><p>請進駐單位（乙方）填寫。填完後按「產生回傳內容」，複製後用 LINE 傳給陳德聚堂，由我們製作正式備忘錄給您確認、簽名。</p></div>
+<form id="f" novalidate>
+<fieldset><legend>進駐單位</legend>
+<label>單位／團隊名稱<input name="unit" required maxlength="60"></label>
+<label>代表人（負責人）<input name="rep" required maxlength="30" autocomplete="name"></label>
+<label>電話<input name="tel" required maxlength="30" inputmode="tel" autocomplete="tel"></label>
+<label>地址<input name="addr" required maxlength="100" autocomplete="street-address"></label></fieldset>
+<fieldset><legend>進駐內容</legend>
+<label>進駐期間（民國年）</label><div class="ym"><input name="sy" required inputmode="numeric" aria-label="開始年">年<input name="sm" required inputmode="numeric" aria-label="開始月">月　至<input name="ey" required inputmode="numeric" aria-label="結束年">年<input name="em" required inputmode="numeric" aria-label="結束月">月</div>
+<label>進駐內容 <small>例如：彩繪工藝教學、樂器製作</small><textarea name="content" required rows="3" maxlength="200"></textarea></label>
+<label>空間編號 <small>不確定請選「由陳德聚堂確認」</small><select name="space"><option value="">由陳德聚堂確認</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label></fieldset>
+<fieldset><legend>聯絡資料</legend>
+<label>聯絡人<input name="contact" required maxlength="30"></label><label>聯絡電話<input name="ctel" required maxlength="30" inputmode="tel"></label>
+<label>電子郵件<input name="mail" type="email" maxlength="80" autocomplete="email"></label><label>員工／團隊人數<input name="people" maxlength="20"></label><label>網站或社群 <small>沒有可空白</small><input name="web" maxlength="120"></label></fieldset>
+<fieldset><legend>想修正或討論的地方</legend><p style="margin:0">請對照我們傳給您的備忘錄 PDF。沒有可空白。寫在這裡的內容會先由雙方討論，談定後才修改條文。</p><div id="notes"></div><div class="row"><button type="button" class="alt" id="add">新增一項</button></div></fieldset>
+<p class="err" id="err" role="alert"></p><button>產生回傳內容</button></form>
+<fieldset id="done" hidden style="margin-top:22px"><legend>請傳給陳德聚堂</legend><p style="margin:0">複製下面全部文字，用 LINE 傳給我們。這個網頁不會自動送出，也不會儲存您的資料。</p>
+<textarea id="out" rows="10" readonly aria-label="回傳內容"></textarea><div class="row"><button type="button" id="cp">複製全部</button></div><p class="err" id="ok" role="status" style="color:#2d6a3e"></p></fieldset>
+</main><script>
+const $=i=>document.getElementById(i),F=$('f');
+const sum=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+const enc=o=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));return'【CDJT|'+b+'|'+sum(b)+'】'};
+const CL=['第一條 期間與費用','第二條 進駐內容','第三條 活化執行項目','第四條 空間使用','第五條 點交點收','第六條 權利與義務','第七條 場地使用','第八條 管理原則','第九條 智慧財產權','第十條 合約終止','第十一條 合作展延','第十二條 管轄','第十三條 範圍與修改','附件','其他'];
+$('add').onclick=()=>{const w=document.createElement('div');w.className='note';const s=document.createElement('select');s.setAttribute('aria-label','條文');for(const c of CL)s.append(new Option(c));const t=document.createElement('textarea');t.rows=2;t.maxLength=300;t.placeholder='想怎麼調整、原因';t.setAttribute('aria-label','修正或註記內容');const b=document.createElement('button');b.type='button';b.className='alt';b.textContent='移除這項';b.onclick=()=>{w.remove();$('done').hidden=true};w.append(s,t,b);$('notes').append(w);s.focus();$('done').hidden=true};
+F.addEventListener('input',()=>{$('done').hidden=true});
+F.addEventListener('submit',e=>{e.preventDefault();const d={};let bad=[];
+for(const i of F.elements){if(!i.name)continue;i.value=i.value.trim();d[i.name]=i.value;let x=i.required&&!i.value;
+if(/^[se]y$/.test(i.name))x=!/^1\d\d$/.test(i.value);if(/^[se]m$/.test(i.name))x=!(/^\d{1,2}$/.test(i.value)&&+i.value>=1&&+i.value<=12);if(i.type=='email')x=!i.checkValidity();
+i.classList.toggle('bad',x);i.setAttribute('aria-invalid',x);if(x)bad.push(i)}
+if(bad.length){$('err').textContent='紅色欄位請再確認（年份填民國年，例如 116）。';bad[0].focus();return}
+if(+d.ey*12+ +d.em<=+d.sy*12+ +d.sm){$('err').textContent='結束年月要晚於開始年月。';F.elements.ey.focus();return}
+$('err').textContent='';
+d.notes=[...document.querySelectorAll('.note')].map(w=>[w.querySelector('select').value,w.querySelector('textarea').value.trim()]).filter(n=>n[1]);
+$('out').value=`陳德聚堂進駐備忘錄填寫資料\n單位：${d.unit}\n代表人：${d.rep}\n期間：民國${d.sy}年${d.sm}月至${d.ey}年${d.em}月\n進駐內容：${d.content}\n空間：${d.space||'由陳德聚堂確認'}\n聯絡人：${d.contact} ${d.ctel}${d.notes.length?'\n想討論的地方：'+d.notes.map((n,i)=>`\n${i+1}. ${n[0]}：${n[1]}`).join(''):''}\n（以下是資料碼，請一起傳，不要更改）\n${enc(d)}`;
+$('done').hidden=false;$('done').scrollIntoView({behavior:'smooth'})});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value)}catch(_){$('out').select();document.execCommand('copy')}$('ok').textContent='已複製，請貼到 LINE 傳給陳德聚堂。'};
+</script></body></html>
