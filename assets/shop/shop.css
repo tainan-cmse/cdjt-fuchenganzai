@@ -159,31 +159,19 @@
 .sx-sets{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin-bottom:72px}
 .sx-sets .sx-was{display:block;white-space:nowrap;margin-top:2px}.sx-sets .s-btn{white-space:nowrap;flex:none}
 
-/* 番外篇：關著的門 */
-/* 番外篇的門：照陳德聚堂廂房的門：藍漆木門、棕色拉環和門栓（使用者 2026-12-26） */
-.xd{position:relative;margin:56px 0 24px;border-radius:14px;overflow:hidden;background:#fff;perspective:1600px}
-.xd-in{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:36px;padding:28px;visibility:hidden}
-.xd.open .xd-in{visibility:visible}
+/* 特別款：商品上蓋一層霧面，點了霧散開（使用者 2026-12-26；門的舊版在 git d0084ec） */
+.xd{position:relative;margin:56px 0 24px;border-radius:14px;overflow:hidden;background:#fff}
+.xd-in{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:36px;padding:28px;filter:blur(16px);transition:filter .6s ease}
+.xd.open .xd-in{filter:none}
 .xd-in .st-photo{margin:0;border-radius:10px;overflow:hidden}
 .xd-in .st-photo img{display:block;width:100%;height:auto}
 .xd-body h2{font-size:32px;font-weight:700;margin:6px 0 10px;outline:none}
 .xd-body p{margin:12px 0 6px;line-height:1.9}
 .xd-buy{display:flex;align-items:center;gap:20px;margin-top:20px;flex-wrap:wrap}
-.xd-door{position:absolute;inset:0;display:flex;width:100%;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d}
-.xd-door[hidden]{display:none}
-.xd-leaf{position:relative;flex:1;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,rgba(5,16,34,.5) 0 1px,rgba(150,190,225,.14) 1px 2px,transparent 2px 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16 .005' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .78  0 0 0 0 .95  0 .55 0 0 -.2'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23a)'/%3E%3C/svg%3E"),linear-gradient(#17365d,#245388 38%,#2a5c94 72%,#1d477a);transition:transform 1.1s cubic-bezier(.5,.05,.25,1),opacity .35s linear .85s}
-.xd-leaf.l{transform-origin:left center;border-right:2px solid #0a1a30}
-.xd-leaf.r{transform-origin:right center}
-.xd-leaf::after{content:"";position:absolute;top:50%;width:47px;height:125px;margin-top:-74px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 266'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%233b2415'/%3E%3Cstop offset='.45' stop-color='%236b4528'/%3E%3Cstop offset='1' stop-color='%2338210f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 4C58 22 74 34 80 48C86 60 78 72 66 74C78 78 80 88 80 96V170C80 178 78 186 66 190C78 192 84 202 79 214C72 230 58 242 50 262C42 242 28 230 21 214C16 202 22 192 34 190C22 186 20 178 20 170V96C20 88 22 78 34 74C22 72 14 60 20 48C26 34 42 22 50 4Z' fill='url(%23g)' stroke='%232a180b' stroke-width='3'/%3E%3Ccircle cx='50' cy='46' r='4.5' fill='%23b98a5c'/%3E%3Ccircle cx='50' cy='218' r='4.5' fill='%23b98a5c'/%3E%3Cellipse cx='50' cy='134' rx='34' ry='58' fill='%232f1c0e' opacity='.45'/%3E%3Cellipse cx='50' cy='132' rx='35' ry='59' fill='none' stroke='%2324140a' stroke-width='13'/%3E%3Cellipse cx='49' cy='130' rx='35' ry='59' fill='none' stroke='%238a5d38' stroke-width='7'/%3E%3Cpath d='M40 70h20v14H40z' fill='%234a2d18'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(4,12,26,.55))}
-.xd-leaf.l::after{right:9px}
-.xd-leaf.r::after{left:9px}
-.xd-leaf i{position:relative;z-index:2;writing-mode:vertical-rl;font-style:normal;font-weight:900;font-size:34px;letter-spacing:.16em;line-height:1;color:#f3cf74;background:#b3201f;padding:26px 16px 22px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.xd-bolt{position:absolute;left:50%;top:50%;width:26px;height:72px;margin:70px 0 0 -13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 110'%3E%3Cpath d='M8 14a12 9 0 0 1 24 0' fill='none' stroke='%233a2212' stroke-width='5'/%3E%3Crect x='13' y='12' width='14' height='84' rx='4' fill='%235e3a20' stroke='%232a180b' stroke-width='2'/%3E%3Crect x='16' y='15' width='3.5' height='76' rx='1.7' fill='%23a87348' opacity='.75'/%3E%3Cpath d='M20 94c0 10 12 10 14 1' fill='none' stroke='%238a5d38' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(4,12,26,.5));transform:translateZ(1px);transition:transform .45s cubic-bezier(.5,0,.3,1),opacity .2s linear .35s}
-.xd-door:hover .xd-bolt{transform:translate3d(0,-8px,1px)}
-.xd.open .xd-bolt{transform:translate3d(0,-46px,1px);opacity:0}
-.xd-door:focus-visible{outline:3px solid #c9a04a;outline-offset:-6px}
-.xd.open .xd-leaf{transition-delay:.5s,1.3s}
-.xd.open .l{transform:rotateY(-108deg);opacity:0}
-.xd.open .r{transform:rotateY(108deg);opacity:0}
-@media (max-width:767px){.xd-leaf::after{width:34px;height:90px;margin-top:-54px}.xd-leaf.l::after{right:6px}.xd-leaf.r::after{left:6px}.xd-bolt{width:20px;height:56px;margin:50px 0 0 -10px}.xd-in{grid-template-columns:1fr;gap:18px;padding:16px 16px 24px}.xd-body h2{font-size:26px}.xd-leaf i{font-size:30px;padding:22px 13px 18px}}
-@media (prefers-reduced-motion:reduce){.xd-leaf,.xd-bolt{transition:none}}
+.xd-mist{position:absolute;inset:0;width:100%;padding:0;border:0;background:rgba(250,246,238,.62);color:#3a2a1c;font-size:44px;font-weight:700;letter-spacing:.3em;text-indent:.3em;cursor:pointer;transition:opacity .6s ease,background .25s}
+.xd-mist:hover{background:rgba(250,246,238,.48)}
+.xd-mist:focus-visible{outline:3px solid #8a2b1f;outline-offset:-7px}
+.xd.open .xd-mist{opacity:0}
+.xd-mist[hidden]{display:none}
+@media (max-width:767px){.xd-in{grid-template-columns:1fr;gap:18px;padding:16px 16px 24px}.xd-body h2{font-size:26px}.xd-mist{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.xd-in,.xd-mist{transition:none}}

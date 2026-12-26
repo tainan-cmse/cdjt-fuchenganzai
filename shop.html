@@ -28,7 +28,7 @@
   
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/shop/shop.css?v=2026122670">
+  <link rel="stylesheet" href="assets/shop/shop.css?v=2026122671">
 <link rel="stylesheet" href="assets/nav-submenu.css?v=20261224">
 <link rel="stylesheet" href="assets/line-spacing.css?v=20261225">
 </head>
@@ -172,12 +172,12 @@ return '<article class="sx-card"><a href="'+u+'" aria-label="'+E(p.name)+'">'+St
 var n=0;
 document.getElementById('grid').innerHTML=P.filter(function(p){return p.id.indexOf('mg-set-')!==0&&!p.hidden&&!p.extra;}).map(function(p){n++;var u='product.html?id='+E(p.id);
 return '<article class="sx-card"><a href="'+u+'" aria-label="'+E(p.name)+'">'+Stage(p.id)+'</a><div class="sx-info"><div><div class="sx-no">'+('0'+n).slice(-2)+'・'+E(p.tag||'')+'</div><h3 class="sx-serif"><a href="'+u+'">'+E(p.name)+'</a></h3>'+Story.hook(p.id)+'<div class="sx-spec">'+E(p.spec||p.short||'')+'</div></div><div class="sx-buy"><span class="sx-price sx-serif">'+Cart.money(p.price)+'</span>'+btn(p)+'</div></div></article>';}).join('');
-// 番外篇：關著的門，點開才看得到（products.js 裡 extra: true 的商品）
+// 特別款：蓋一層霧面，點了才看清楚（products.js 裡 extra: true 的商品）
 var xp=P.filter(function(p){return p.extra&&!p.hidden;})[0];
 if(xp){var xu='product.html?id='+E(xp.id);
 document.getElementById('extra').innerHTML='<div class="xd"><div class="xd-in" id="xd-in" inert><a href="'+xu+'" aria-label="'+E(xp.name)+'">'+Stage(xp.id)+'</a><div class="xd-body"><div class="sx-eyebrow">'+E(xp.tag||'')+'</div><h2 class="sx-serif" tabindex="-1">'+E(xp.name)+'</h2>'+Story.hook(xp.id)+'<p>'+E(xp.short)+'</p><div class="sx-spec">'+E(xp.spec||'')+'</div><div class="xd-buy"><span class="sx-price sx-serif">'+Cart.money(xp.price)+'</span>'+btn(xp)+'</div></div></div>'
-+'<button class="xd-door" type="button" aria-expanded="false" aria-controls="xd-in" aria-label="番外篇，切莫輕易點開"><span class="xd-leaf l"><i class="sx-serif">切莫輕易點開</i></span><span class="xd-leaf r"><i class="sx-serif">番外篇</i></span><span class="xd-bolt"></span></button></div>';
-var xb=document.querySelector('.xd-door');xb.onclick=function(){var x=xb.parentNode,n=document.getElementById('xd-in');x.classList.add('open');xb.setAttribute('aria-expanded','true');n.removeAttribute('inert');n.querySelector('h2').focus({preventScroll:true});setTimeout(function(){xb.hidden=true;},1900);};}
++'<button class="xd-mist sx-serif" type="button" aria-expanded="false" aria-controls="xd-in">特別款</button></div>';
+var xb=document.querySelector('.xd-mist');xb.onclick=function(){var n=document.getElementById('xd-in');xb.parentNode.classList.add('open');xb.setAttribute('aria-expanded','true');n.removeAttribute('inert');n.querySelector('h2').focus({preventScroll:true});setTimeout(function(){xb.hidden=true;},700);};}
 var last=Story.latest();if(last)document.getElementById('story').innerHTML=Story.block(last,true);
 document.getElementById('course').innerHTML=Story.course();
 document.getElementById('cta-course').outerHTML=Story.courseBtn('s-btn ghost');
