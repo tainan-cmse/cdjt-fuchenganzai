@@ -4,7 +4,7 @@
 window.COURSE = {
   accupass: '',                  // 貼上 Accupass 活動或主辦頁網址，全站課程按鈕就直接連過去、改成「我要報名」
   page: 'learn2027.html#courses',
-  title: '走進陳德聚堂，動手學工藝',
+  title: '在陳德聚堂的學工藝',
   text: '2027 第二季課程，1 月到 4 月在陳德聚堂正殿上課，課程陸續公布中。',
   btn: '看第二季課程'
 };
