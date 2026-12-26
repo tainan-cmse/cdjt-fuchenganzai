@@ -278,14 +278,19 @@ const DETAIL_LINKS = {                                             // 課程編�
   'C20261214-3FCB': '#c-dongning',
 };
 const IMAGE_OVERRIDES = {                                          // 課程編號 → 課程主圖（直式海報，完整顯示不裁切）
-  'C20261211-1917': [                                              // 同一筆課程放多張：依序左右滑動
-    { src: 'assets/images/learn2027-chachong.jpg?v=2', label: '上午｜茶蟲', alt: '茶蟲課，講師黃榮文，2027/1/30（六）09:30–12:30，陳德聚堂' },
-    { src: 'assets/images/learn2027-chaxi.jpg', label: '下午｜茶席', alt: '茶席，Grace，2027/1/30（六）15:00–17:00，陳德聚堂' },
-  ],
+  'C20261211-1917': { src: 'assets/images/learn2027-chachong.jpg?v=2', alt: '茶蟲課，講師黃榮文，2027/1/30（六）09:30–12:30，陳德聚堂' },
+  'X-20270130-chaxi': { src: 'assets/images/learn2027-chaxi.jpg', alt: '茶席，Grace，2027/1/30（六）15:00–17:00，陳德聚堂' },
   'C20261214-3FCB': { src: 'assets/images/learn2027-dongning.jpg', alt: '東寧史背後的府城廟宇，講師林建農，2027/2/13（六）14:00–16:00，陳德聚堂' },
 };
 const TIME_OVERRIDES = {                                           // 課程編號 → 卡片上顯示的時間（不改試算表）
-  'C20261211-1917': '上午 09:30–12:30 茶蟲、下午 15:00–17:00 茶席',
+  'C20261211-1917': '09:30–12:30',
+};
+const EXTRA_COURSES = [                                            // 試算表沒有單獨一筆、要在網頁上另外列一張卡的課
+  { id: 'X-20270130-chaxi', title: '茶席', date: '2027-01-30', startTime: '15:00', endTime: '17:00', unit: 'Grace（陳澤第 13 代孫）',
+    intro: '由陳德聚堂第 13 代孫 Grace 擔任奉茶主人，奉上陳澤故鄉漳州的「白芽奇蘭」，在家廟裡品茶，聊陳德聚堂與陳澤的故事。' },
+];
+const INTRO_OVERRIDES = {                                          // 課程編號 → 卡片上顯示的簡介（不改試算表）
+  'C20261211-1917': '跟著黃榮文老師動手捏一隻茶蟲，過年帶回家祈福，也和長輩多一個聊天的話題。',
 };
 const SIGNUP_LINKS = {                                             // 課程編號 → Accupass 報名網址
   // '20261209-ab12': 'https://www.accupass.com/event/xxxx',
@@ -314,7 +319,7 @@ const PLANNED = [                                                  // 還沒定�
       </div></div>`).join('');
   list.innerHTML = planned([]);
   fetch(ENDPOINT + '?action=list').then(r => r.json()).then(out => {
-    const cs = (out && out.courses || [])
+    const cs = (out && out.courses || []).concat(EXTRA_COURSES)
       .map(c => DATE_OVERRIDES[c.id] ? Object.assign({}, c, { date: DATE_OVERRIDES[c.id], sessionText: '' }) : c)
       .filter(c => !HIDE_IDS.includes(c.id) && REQUIRED.every(k => String(c[k] || '').trim()) && inSeason(c))
       .sort((a, b) => (dates(a)[0] || '').localeCompare(dates(b)[0] || ''));
@@ -326,7 +331,7 @@ const PLANNED = [                                                  // 還沒定�
       const time = TIME_OVERRIDES[c.id] || (c.startTime ? c.startTime + (c.endTime ? '–' + c.endTime : '') : '');
       const when = [c.date, time].filter(Boolean).join(' ') + (Number(c.sessions) > 1 ? `（共 ${c.sessions} 堂）` : '');
       const link = SIGNUP_LINKS[c.id];
-      const intro = String(c.intro); const short = intro.length > 140 ? intro.slice(0, 140) + '…' : intro;
+      const intro = String(INTRO_OVERRIDES[c.id] || c.intro); const short = intro.length > 140 ? intro.slice(0, 140) + '…' : intro;
       return `<div class="item features-image col-12 col-md-6 col-lg-4"><div class="item-wrapper">
         ${Array.isArray(IMAGE_OVERRIDES[c.id])
           ? `<div class="item-img poster s2-slides">${IMAGE_OVERRIDES[c.id].map(o => `<figure><img src="${esc(o.src)}" alt="${esc(o.alt)}" loading="lazy">${o.label ? `<figcaption>${esc(o.label)}</figcaption>` : ''}</figure>`).join('')}</div><div class="s2-slide-hint">← 左右滑動看 ${IMAGE_OVERRIDES[c.id].length} 張 →</div>`
