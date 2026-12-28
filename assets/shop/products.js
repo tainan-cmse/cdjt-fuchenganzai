@@ -11,7 +11,7 @@ window.SHOP_CONFIG = {
   // 開放的付款方式：'newebpay'（藍新：信用卡、LINE Pay 等，依藍新後台啟用的方式）、'linepay'（LINE Pay 直連）、'ecpay'（綠界）。後端要先設定好對應金鑰
   payMethods: ['linepay'],
   // 測試期間設 true：只有網址加 ?test=1 的購物車才看得到付款按鈕
-  testOnly: true,
+  testOnly: false,
   // 後端 Code.gs 已是 2026-12-25 版（會讀上面的運費設定、支援自取，12/25 確認）。false 時不開放付款
   backendReady: true,
   shipping: window.SHOP_SHIPPING.fee,
@@ -35,6 +35,5 @@ window.SHOP_PRODUCTS = /*PRODUCTS_JSON*/[
   {"id": "mg-folder", "name": "門神文件夾", "price": 95, "img": "assets/shop/img/scene/folder.jpg", "tag": "文創", "short": "A4 L 夾，正面神荼、背面鬱壘。", "desc": "A4 L 型文件夾（22 × 31 cm），亮面。正面神荼、背面鬱壘，整片滿版。請遠離高溫，避免重壓產生摺痕。", "stock": 100, "spec": "A4 L 夾・22 × 31 cm"},
   {"id": "mg-sticker", "name": "門神小貼紙一對", "price": 50, "img": "assets/shop/img/scene/sticker.jpg", "tag": "文創", "short": "5 × 7 cm，貼筆記本、筆電、收納盒。", "desc": "每張 5 × 7 cm，霧面，鬱壘、神荼各一張。撕下後不易重貼，請避免貼在高溫潮濕處。", "stock": 395, "spec": "5 × 7 cm・霧面・2 張"},
   {"id": "mg-ribbon", "name": "門神飄帶一對", "price": 160, "img": "assets/shop/img/scene/ribbon.jpg", "tag": "文創", "short": "5 × 100 cm 布飄帶，上端可以打結綁起來。", "desc": "每條 5 × 100 cm，雙面印。鬱壘款印「出入平安」、神荼款印「吉祥如意」，各一條。兩側邊條是門神衣袖上的雲紋，旁邊印著吉祥話的台語拼音。上端留了打結的位置，可以綁在門把、包包或禮盒上，不會折到門神。布料印刷顏色可能與照片略有差異。", "stock": 50, "spec": "5 × 100 cm・2 條"},
-  {"id": "mg-sticker-tw", "name": "門神講台語貼紙", "price": 80, "img": "assets/shop/img/scene/stickertw.jpg", "tag": "番外篇", "short": "三組門神對話、兩張眼睛，附門神說明卡。", "desc": "一張五個。三個大的是兩位門神的對話：「看啥／來坐」「歹運出去／好運入來」「免驚／有我」，都附台語拼音；另外兩個是門神的眼睛。後面附一張門神說明卡，介紹這兩位是誰。貼紙和說明卡都是 10.5 × 14.8 cm，圖案割好形狀，撕下就能貼。撕下後不易重貼，請避免貼在高溫潮濕處。", "stock": 190, "spec": "10.5 × 14.8 cm・5 個圖案・附說明卡", "extra": true},
-  {"id": "test-1", "name": "金流測試（1 元）", "price": 1, "img": "assets/shop/img/mg/yulu-half.jpg", "tag": "測試", "short": "付款流程測試用，不出貨。", "desc": "付款流程測試用，不出貨、不收運費。測試完會下架。", "stock": 99, "spec": "測試", "hidden": true, "noShip": true}
+  {"id": "mg-sticker-tw", "name": "門神講台語貼紙", "price": 80, "img": "assets/shop/img/scene/stickertw.jpg", "tag": "番外篇", "short": "三組門神對話、兩張眼睛，附門神說明卡。", "desc": "一張五個。三個大的是兩位門神的對話：「看啥／來坐」「歹運出去／好運入來」「免驚／有我」，都附台語拼音；另外兩個是門神的眼睛。後面附一張門神說明卡，介紹這兩位是誰。貼紙和說明卡都是 10.5 × 14.8 cm，圖案割好形狀，撕下就能貼。撕下後不易重貼，請避免貼在高溫潮濕處。", "stock": 190, "spec": "10.5 × 14.8 cm・5 個圖案・附說明卡", "extra": true}
 ]/*END_PRODUCTS_JSON*/;
