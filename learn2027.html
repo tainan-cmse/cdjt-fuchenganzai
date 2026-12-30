@@ -85,10 +85,43 @@
   .s2-dfoot span:last-child{text-align:right}
   .s2-dfoot span a{color:#a8322a;text-decoration:underline}
   @media (max-width:575px){.s2-dfoot{grid-template-columns:1fr 1fr}.s2-dfoot .s2-backbtn{grid-column:1/-1;grid-row:1;justify-self:center}}
+  /* 看懂門神：三堂課大頁（電腦左字右圖，手機上下排） */
+  .s2-big{width:min(96vw,1400px);margin:2.6rem 0 1rem 50%;transform:translateX(-50%)}
+  .s2-bp{container-type:inline-size;margin-bottom:1.6rem;border-radius:6px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.14)}
+  .s2-bp-in{position:relative}
+  .s2-bp-tx{box-sizing:border-box;padding:2rem 1.6rem}
+  .s2-bp-tx .st{font-weight:700;margin:0 0 .3rem}
+  .s2-bp-tx .st b{font-family:'Playfair Display',serif;font-size:2em;font-weight:900;line-height:1}
+  .s2-bp-tx h4{font-family:'Noto Serif TC','Songti TC',serif;font-weight:500;font-size:3.4rem;line-height:1.12;margin:0 0 1rem;letter-spacing:0}
+  .s2-bp-tx .ld{font-weight:700;font-size:1.2rem;line-height:1.5;margin:0 0 .7rem}
+  .s2-bp-tx .mo{font-family:'Noto Serif TC','Songti TC',serif;font-size:1rem;line-height:1.75;margin:0}
+  .s2-bp-im{position:relative;display:grid;gap:0}
+  .s2-bp-im.two{grid-template-columns:1fr 1fr}
+  .s2-bp-im.stack{gap:6px}
+  .s2-bp-im figure{margin:0;position:relative;overflow:hidden}
+  .s2-bp-im img{display:block;width:100%;height:100%;object-fit:cover}
+  .s2-bp-im figcaption{position:absolute;left:.8rem;bottom:.8rem;background:#FBF5E9;color:#2B2420;font-weight:700;font-size:.9rem;line-height:1.2;padding:.35rem .7rem}
+  .s2-bp.y{background:#FFD944;color:#1C3563}
+  .s2-bp.p{background:#F4A0A6;color:#0F4A38}
+  .s2-bp.r{background:#A81E28;color:#FBF0DC}
+  @media (min-width:768px){
+    .s2-bp-in{display:grid;grid-template-columns:734fr 1186fr;height:56.250cqw}
+    .s2-bp-tx{padding:6.667cqw 3.125cqw 0 6.667cqw}
+    .s2-bp-tx .st{font-size:1.667cqw;margin:0}
+    .s2-bp-tx .st b{font-size:3.750cqw}
+    .s2-bp-tx h4{font-size:9.375cqw;line-height:1.1;margin:1.250cqw 0 0}
+    .s2-bp-tx .ld{font-size:2.292cqw;margin:2.917cqw 0 0}
+    .s2-bp-tx .mo{font-size:1.771cqw;line-height:1.7;margin:1.667cqw 0 0}
+    .s2-bp-im{height:56.250cqw}
+    .s2-bp-im.stack{grid-template-rows:1fr 1fr;gap:0.417cqw}
+    .s2-bp-im figure{min-height:0;height:100%}
+    .s2-bp-im figcaption{left:1.667cqw;bottom:1.979cqw;font-size:1.667cqw;padding:0.729cqw 1.250cqw}
+  }
   .s2-more{text-align:center;color:#a8322a;font-weight:600;letter-spacing:.08em;margin:1.8rem 0 0;padding:.9rem 1rem;border-top:1px solid #cdbfa8;border-bottom:1px solid #cdbfa8}
 </style>
 <link rel="stylesheet" href="assets/nav-submenu.css?v=20261224">
 <link rel="stylesheet" href="assets/line-spacing.css?v=20261225">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&family=Playfair+Display:wght@900&display=swap">
 </head>
 <body>
   
@@ -311,6 +344,47 @@
   </div>
 </section>
 
+<section data-bs-version="5.1" class="s2-detail" id="c-menshen">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12 col-lg-9">
+        <div class="s2-detail-kicker mbr-fonts-style display-7">2027 第二季｜課程介紹</div>
+        <h3 class="mbr-fonts-style display-5"><strong>看懂門神</strong></h3>
+        <p class="s2-lead mbr-fonts-style display-7">每次走進陳德聚堂，都會從兩位門神中間經過。你停下來看過他們嗎？</p>
+        <ul class="s2-facts-list mbr-fonts-style display-7">
+          <li><b>時間</b>日期確認中</li>
+          <li><b>地點</b>陳德聚堂（臺南市中西區永福路二段152巷20號，台新與華南銀行中間巷子進入右手邊）</li>
+          <li><b>講師</b>確認中</li>
+          <li><b>堂數</b>預計三堂，可以只報一堂</li>
+          <li><b>報名</b>日期、老師與費用確認後，會更新在這裡</li>
+        </ul>
+        <div class="s2-big mbr-fonts-style">
+          <article class="s2-bp y"><div class="s2-bp-in">
+            <div class="s2-bp-tx"><p class="st">第 <b>1</b> 堂</p><h4>初見<br>門神</h4><p class="ld">進門之前，<br>先認識守門的人。</p><p class="mo">這堂不動筆。從臉、手和衣飾開始，認識神荼與鬱壘，也認識畫他們的兩代師傅。</p></div>
+            <div class="s2-bp-im two"><figure><img src="assets/images/learn2027-menshen-yl_half.jpg" alt="鬱壘上半身，黑臉瞪眼，手持長柄兵器" loading="lazy"><figcaption>鬱壘</figcaption></figure><figure><img src="assets/images/learn2027-menshen-st_half.jpg" alt="神荼上半身，神色沉穩，手持長柄兵器" loading="lazy"><figcaption>神荼</figcaption></figure></div>
+          </div></article>
+          <article class="s2-bp p"><div class="s2-bp-in">
+            <div class="s2-bp-tx"><p class="st">第 <b>2</b> 堂</p><h4>落筆<br>門神</h4><p class="ld">用手，再認識門神一次。</p><p class="mo">彩繪師傅在旁邊示範，你在小木板上，畫出門神身上的一個局部。</p></div>
+            <div class="s2-bp-im"><figure><img src="assets/images/learn2027-menshen-skirt.jpg" alt="鬱壘腰間的獸面與戰裙上的雲紋" loading="lazy"><figcaption>鬱壘的腰帶與戰裙</figcaption></figure></div>
+          </div></article>
+          <article class="s2-bp r"><div class="s2-bp-in">
+            <div class="s2-bp-tx"><p class="st">第 <b>3</b> 堂</p><h4>重見<br>門神</h4><p class="ld">老門神怎麼從<br>紅漆底下回來。</p><p class="mo">聽修復師說，什麼該做，什麼不該做。你會看到同一張臉，去漆前後的樣子。</p></div>
+            <div class="s2-bp-im stack"><figure><img src="assets/images/learn2027-menshen-before.jpg" alt="神荼的臉，布滿殘留的紅漆" loading="lazy"><figcaption>去除紅漆前</figcaption></figure><figure><img src="assets/images/learn2027-menshen-after.jpg" alt="神荼的臉，紅漆去除後五官清楚" loading="lazy"><figcaption>去除紅漆後</figcaption></figure></div>
+          </div></article>
+        </div>
+        <div class="s2-body mbr-fonts-style display-7">
+          <h4>畫老門神的人：陳玉峰</h4>
+          <p>他 1900 年生，本名陳延祿，以前大家都叫他「祿仔師」。早期府城的廟要畫彩繪，很多是請唐山師傅過來，到了他跟潘春源這一輩，才慢慢換府城人自己來畫，他們可以算是府城第一代的畫師。</p>
+          <p>他跟呂璧松學過畫。這位老師畫水墨，自己在臺南開裱畫店，1928 年還在善化的全島書畫展拿到特選第一名。</p>
+          <p>1927 年，高雄大樹有一戶姓莊的人家，花了大錢請他去畫大厝。莊家後代說，主人每天看他愛吃什麼就準備什麼，結果畫裡多了一隻 Q 版的大象（是取「氣象萬千」的意思，沒有在亂畫）。過了九十年，聽說顏色都還很清楚。</p>
+          <p>臺南大天后宮、北港朝天宮都有他的作品。1961 年，他用陳家子孫的身分，替陳德聚堂畫了四幅壁畫和那對老門神，算是回來畫自己家。三年後他過世，這些是他晚年少數還留著的作品。</p>
+        </div>
+        <p class="s2-back mbr-fonts-style display-7"><a href="#courses">← 回到第二季課程列表</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section data-bs-version="5.1" class="content5 cid-v2y5quKER3" id="credits">
   <div class="container">
     <div class="row justify-content-center">
@@ -447,7 +521,7 @@ const SIGNUP_LINKS = {                                             // 課程編�
 
 const PLANNED = [                                                  // 還沒定日期的預告；試算表有同關鍵字的正式課程公開後，預告自動消失
   { title: '看懂門神', key: '門神', when: '2027 第二季｜日期、老師確認中', img: 'assets/images/learn2027-menshen.jpg?v=3',
-    alt: '看懂門神 khuànn-tóng mn̂g-sîn，陳德聚堂 2027 第二季門神課', intro: '認識陳德聚堂中門上的兩位門神：神荼、鬱壘。日期、老師與報名方式確認後，會更新在這裡。' },
+    alt: '看懂門神 khuànn-tóng mn̂g-sîn，陳德聚堂 2027 第二季門神課', intro: '三堂課，初見門神、落筆門神、重見門神，可以只報一堂。日期與老師確認後，會更新在這裡。', detail: '#c-menshen' },
 ];
 (function () {
   const list = document.getElementById('s2-list'), empty = document.getElementById('s2-empty');
@@ -464,7 +538,7 @@ const PLANNED = [                                                  // 還沒定�
           <h6 class="item-subtitle mbr-fonts-style mt-1 display-7"><em>${esc(p.when)}</em></h6>
           <p class="mbr-text mbr-fonts-style mt-3 display-4">${esc(p.intro)}</p>
         </div>
-        <div class="mbr-section-btn item-footer mt-2"><a class="btn btn-primary item-btn display-7" aria-disabled="true">報名即將開放</a></div>
+        <div class="mbr-section-btn item-footer mt-2">${p.detail ? `<a href="${esc(p.detail)}" class="btn btn-secondary item-btn display-7">完整介紹</a> ` : ''}<a class="btn btn-primary item-btn display-7" aria-disabled="true">報名即將開放</a></div>
       </div></div>`).join('');
   list.innerHTML = planned([]);
   fetch(ENDPOINT + '?action=list').then(r => r.json()).then(out => {
@@ -503,14 +577,14 @@ const PLANNED = [                                                  // 還沒定�
 
 /* ---------- 完整介紹：一次只看一堂（沒有 JavaScript 時全部照常顯示） ---------- */
 (function () {
-  const SHORT = { 'c-chachong': '茶寵', 'c-chaxi': '茶席', 'c-dongning': '東寧史', 'c-caihui': '彩繪' };   // 切換按鈕上的短名
+  const SHORT = { 'c-chachong': '茶寵', 'c-chaxi': '茶席', 'c-dongning': '東寧史', 'c-caihui': '彩繪', 'c-menshen': '門神' };   // 切換按鈕上的短名
   const details = [...document.querySelectorAll('.s2-detail')];
   if (!details.length) return;
   document.documentElement.classList.add('s2-js');
   const courseOf = {};
   Object.keys(DETAIL_LINKS).forEach(cid => { courseOf[DETAIL_LINKS[cid].replace('#', '')] = cid; });
   const nameOf = d => SHORT[d.id] || (d.querySelector('h3') || {}).textContent || d.id;
-  const imgOf = d => { const o = IMAGE_OVERRIDES[courseOf[d.id]]; return Array.isArray(o) ? o[0] : o; };
+  const imgOf = d => { const pl = PLANNED.find(p => p.detail === '#' + d.id); if (pl) return { src: pl.img, alt: pl.alt }; const o = IMAGE_OVERRIDES[courseOf[d.id]]; return Array.isArray(o) ? o[0] : o; };
   const esc2 = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   details.forEach((d, i) => {
