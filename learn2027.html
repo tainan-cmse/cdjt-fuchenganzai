@@ -117,6 +117,16 @@
     .s2-bp-im figure{min-height:0;height:100%}
     .s2-bp-im figcaption{left:1.667cqw;bottom:1.979cqw;font-size:1.667cqw;padding:0.729cqw 1.250cqw}
   }
+  /* 門神圖鑑 */
+  .s2-zoo{width:min(96vw,1400px);margin:2.4rem 0 1rem 50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1rem}
+  .s2-zoo-hd h4{font-size:2.6rem;font-weight:900;line-height:1.15;margin:0 0 .6rem;color:#2B2420;letter-spacing:0}
+  .s2-zoo-hd p{line-height:1.7;margin:0}
+  .s2-zoo-it img{display:block;width:100%;height:auto;border-radius:4px}
+  .s2-zoo-it h5{font-size:1.2rem;font-weight:900;margin:.6rem 0 .2rem;color:#2B2420;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem}
+  .s2-zoo-it h5 em{font-style:normal;font-size:.75rem;font-weight:700;background:#A81E28;color:#FBF0DC;padding:.15rem .5rem}
+  .s2-zoo-it p{font-size:.95rem;line-height:1.55;margin:0}
+  .s2-zoo-it p.k b{color:#A81E28;margin-right:.35em}
+  @media (min-width:992px){.s2-zoo{grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2rem 1.6rem}.s2-zoo-hd h4{font-size:3.6rem}.s2-zoo-it h5{font-size:1.4rem}.s2-zoo-it p{font-size:1rem}}
   .s2-more{text-align:center;color:#a8322a;font-weight:600;letter-spacing:.08em;margin:1.8rem 0 0;padding:.9rem 1rem;border-top:1px solid #cdbfa8;border-bottom:1px solid #cdbfa8}
 </style>
 <link rel="stylesheet" href="assets/nav-submenu.css?v=20261224">
@@ -364,13 +374,23 @@
             <div class="s2-bp-im two"><figure><img src="assets/images/learn2027-menshen-yl_half.jpg" alt="鬱壘上半身，黑臉瞪眼，手持長柄兵器" loading="lazy"><figcaption>鬱壘</figcaption></figure><figure><img src="assets/images/learn2027-menshen-st_half.jpg" alt="神荼上半身，神色沉穩，手持長柄兵器" loading="lazy"><figcaption>神荼</figcaption></figure></div>
           </div></article>
           <article class="s2-bp p"><div class="s2-bp-in">
-            <div class="s2-bp-tx"><p class="st">第 <b>2</b> 堂</p><h4>落筆<br>門神</h4><p class="ld">用手，再認識門神一次。</p><p class="mo">彩繪師傅在旁邊示範，你在小木板上，畫出門神身上的一個局部。</p></div>
+            <div class="s2-bp-tx"><p class="st">第 <b>2</b> 堂</p><h4>落筆<br>門神</h4><p class="ld">再認識門神一次</p><p class="mo">彩繪師傅在旁邊示範，你在小木板上，畫出門神身上的一個局部。</p></div>
             <div class="s2-bp-im"><figure><img src="assets/images/learn2027-menshen-skirt.jpg" alt="鬱壘腰間的獸面與戰裙上的雲紋" loading="lazy"><figcaption>鬱壘的腰帶與戰裙</figcaption></figure></div>
           </div></article>
           <article class="s2-bp r"><div class="s2-bp-in">
             <div class="s2-bp-tx"><p class="st">第 <b>3</b> 堂</p><h4>重見<br>門神</h4><p class="ld">老門神怎麼從<br>紅漆底下回來。</p><p class="mo">聽修復師說，什麼該做，什麼不該做。你會看到同一張臉，去漆前後的樣子。</p></div>
             <div class="s2-bp-im stack"><figure><img src="assets/images/learn2027-menshen-before.jpg" alt="神荼的臉，布滿殘留的紅漆" loading="lazy"><figcaption>去除紅漆前</figcaption></figure><figure><img src="assets/images/learn2027-menshen-after.jpg" alt="神荼的臉，紅漆去除後五官清楚" loading="lazy"><figcaption>去除紅漆後</figcaption></figure></div>
           </div></article>
+        </div>
+        <div class="s2-zoo mbr-fonts-style">
+          <div class="s2-zoo-hd"><h4>門神<br>圖鑑</h4><p>七種常見的門神。紅標籤的兩種，陳德聚堂就有。</p></div>
+          <div class="s2-zoo-it"><img src="assets/images/learn2027-zoo-wu.png" alt="兩位戴頭盔、留大鬍子的武將，各拿一支長兵器" width="860" height="500" loading="lazy"><h5>武將<em>陳德聚堂有</em></h5><p><b>神荼、鬱壘</b>，秦叔寶、尉遲恭</p><p class="k"><b>看</b>盔甲、長兵器</p><p class="k"><b>在</b>各種廟的中門</p></div>
+          <div class="s2-zoo-it"><img src="assets/images/learn2027-zoo-jiang.png" alt="托著寶塔的神將，和有三隻眼的神將" width="860" height="500" loading="lazy"><h5>神將</h5><p>李靖、楊戩，四大元帥，三十六官將</p><p class="k"><b>看</b>寶塔、三隻眼</p><p class="k"><b>在</b>玉皇大帝、上帝公、保生大帝的廟</p></div>
+          <div class="s2-zoo-it"><img src="assets/images/learn2027-zoo-wen.png" alt="兩位戴官帽的文官，一位捧冠，一位捧酒器爵" width="860" height="500" loading="lazy"><h5>文官<em>陳德聚堂有</em></h5><p><b>加冠、晉爵</b>，也有捧鹿和桃的</p><p class="k"><b>看</b>官帽，手上捧東西</p><p class="k"><b>在</b>主神是男性的側門</p></div>
+          <div class="s2-zoo-it"><img src="assets/images/learn2027-zoo-gong.png" alt="提燈的宮娥，和捧果子的太監" width="860" height="500" loading="lazy"><h5>宮娥、太監</h5><p>捧香、花、燈、果</p><p class="k"><b>看</b>宮娥溫柔，太監沒鬍鬚</p><p class="k"><b>在</b>主神是女神的側門</p></div>
+          <div class="s2-zoo-it"><img src="assets/images/learn2027-zoo-fo.png" alt="捧金剛杵的韋馱，和紅臉長鬚的伽藍" width="860" height="500" loading="lazy"><h5>佛教護法</h5><p>韋馱、伽藍，哼哈二將，四大天王</p><p class="k"><b>看</b>韋馱手上的金剛杵</p><p class="k"><b>在</b>佛寺</p></div>
+          <div class="s2-zoo-it"><img src="assets/images/learn2027-zoo-yin.png" alt="高瘦的白衣七爺吐著長舌，矮壯的黑臉八爺拿著令牌" width="860" height="500" loading="lazy"><h5>陰間將軍</h5><p>七爺、八爺，牛爺、馬爺</p><p class="k"><b>看</b>一高一矮，一白一黑</p><p class="k"><b>在</b>城隍廟、閻王殿</p></div>
+          <div class="s2-zoo-it"><img src="assets/images/learn2027-zoo-qi.png" alt="拿稻穗的節氣神，和衣服上有星星的星宿神" width="860" height="500" loading="lazy"><h5>其他</h5><p>二十四節氣，二十八星宿</p><p class="k"><b>看</b>人數多，一整組一起畫</p><p class="k"><b>在</b>道教的廟</p></div>
         </div>
         <div class="s2-body mbr-fonts-style display-7">
           <h4>畫老門神的人：陳玉峰</h4>
