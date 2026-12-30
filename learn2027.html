@@ -396,6 +396,7 @@ const PLANNED = [                                                  // 還沒定�
   list.innerHTML = planned([]);
   fetch(ENDPOINT + '?action=list').then(r => r.json()).then(out => {
     const cs = (out && out.courses || []).concat(EXTRA_COURSES)
+      .map(c => Object.assign({}, c, { title: String(c.title || '').replace(/\s*[（(]\s*課程正式名稱待定\s*[)）]/g, '').trim() }))   // 課名裡的「(課程正式名稱待定)」不顯示
       .map(c => DATE_OVERRIDES[c.id] ? Object.assign({}, c, { date: DATE_OVERRIDES[c.id], sessionText: '' }) : c)
       .filter(c => !HIDE_IDS.includes(c.id) && REQUIRED.every(k => String(c[k] || '').trim()) && inSeason(c))
       .sort((a, b) => (dates(a)[0] || '').localeCompare(dates(b)[0] || ''));
