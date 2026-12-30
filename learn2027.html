@@ -64,6 +64,27 @@
   .s2-slides figcaption{position:absolute;left:.6rem;top:.6rem;background:rgba(43,38,34,.78);color:#fff;font-size:.85rem;padding:.15rem .6rem;border-radius:3px;letter-spacing:.06em}
   .s2-slide-hint{text-align:center;font-size:.8rem;color:#8a7b66;padding:.35rem 0 0}
   .s2-closing{font-size:1.25rem;font-weight:600;color:#a8322a;text-align:center;letter-spacing:.1em;margin-top:1.4rem}
+  /* 完整介紹：一次只看一堂 */
+  .s2-js .s2-detail{display:none}
+  .s2-js .s2-detail.on{display:block;padding-top:5rem}
+  .s2-dnav{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.6rem}
+  .s2-backbtn{align-self:flex-start;display:inline-block;color:#a8322a;border:1px solid #a8322a;border-radius:3px;padding:.35rem .9rem;font-weight:600;text-decoration:none}
+  .s2-backbtn:hover{background:#a8322a;color:#fff;text-decoration:none}
+  .s2-tabs{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.2rem;-webkit-overflow-scrolling:touch}
+  .s2-tab{flex:0 0 auto;padding:.35rem 1rem;border:1px solid #cdbfa8;border-radius:999px;color:#2b2622;background:#fff;text-decoration:none;white-space:nowrap}
+  .s2-tab.on{background:#a8322a;border-color:#a8322a;color:#fff;font-weight:600}
+  .s2-tab:hover{text-decoration:none;border-color:#a8322a}
+  .s2-dhead{display:block}
+  .s2-dimg{margin:0 0 1.4rem}
+  .s2-dimg img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  @media (min-width:992px){
+    .s2-dhead.has-img{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem;align-items:start}
+    .s2-dimg{margin:0}
+  }
+  .s2-dfoot{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid #cdbfa8}
+  .s2-dfoot span:last-child{text-align:right}
+  .s2-dfoot span a{color:#a8322a;text-decoration:underline}
+  @media (max-width:575px){.s2-dfoot{grid-template-columns:1fr 1fr}.s2-dfoot .s2-backbtn{grid-column:1/-1;grid-row:1;justify-self:center}}
   .s2-more{text-align:center;color:#a8322a;font-weight:600;letter-spacing:.08em;margin:1.8rem 0 0;padding:.9rem 1rem;border-top:1px solid #cdbfa8;border-bottom:1px solid #cdbfa8}
 </style>
 <link rel="stylesheet" href="assets/nav-submenu.css?v=20261224">
@@ -409,6 +430,7 @@ const EXTRA_COURSES = [                                            // 試算表�
     intro: '一句『坐下來泡茶啊～』，說的是茶，留的是人。過年前，由陳澤第 13 代孫 Grace 擔任奉茶主人，在家廟裡奉上陳澤故鄉漳州的白芽奇蘭。' },
 ];
 const UNIT_OVERRIDES = {                                           // 課程編號 → 卡片上顯示的單位；空字串＝不顯示
+  'C20261219-A966': '陳君豪（陳德聚堂副總幹事）',
   'C20261214-DCA0': '',   // 表演者未定，ewen 12/31 要求先拿掉
 };
 const INTRO_OVERRIDES = {                                          // 課程編號 → 卡片上顯示的簡介（不改試算表）；空字串＝不顯示
@@ -473,6 +495,76 @@ const PLANNED = [                                                  // 還沒定�
       </div></div>`;
     }).join('') + planned(cs);
   }).catch(() => {});
+})();
+
+/* ---------- 完整介紹：一次只看一堂（沒有 JavaScript 時全部照常顯示） ---------- */
+(function () {
+  const SHORT = { 'c-chachong': '茶寵', 'c-chaxi': '茶席', 'c-dongning': '東寧史', 'c-caihui': '彩繪' };   // 切換按鈕上的短名
+  const details = [...document.querySelectorAll('.s2-detail')];
+  if (!details.length) return;
+  document.documentElement.classList.add('s2-js');
+  const courseOf = {};
+  Object.keys(DETAIL_LINKS).forEach(cid => { courseOf[DETAIL_LINKS[cid].replace('#', '')] = cid; });
+  const nameOf = d => SHORT[d.id] || (d.querySelector('h3') || {}).textContent || d.id;
+  const imgOf = d => { const o = IMAGE_OVERRIDES[courseOf[d.id]]; return Array.isArray(o) ? o[0] : o; };
+  const esc2 = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  details.forEach((d, i) => {
+    const col = d.querySelector('.col-lg-9') || d.querySelector('[class*="col-"]');
+    if (!col) return;
+    col.classList.remove('col-lg-9'); col.classList.add('col-lg-11');
+    const tabs = details.map(x => `<a href="#${x.id}" class="s2-tab${x === d ? ' on' : ''}">${esc2(nameOf(x))}</a>`).join('');
+    const top = document.createElement('div');
+    top.className = 's2-dnav';
+    top.innerHTML = `<a href="#courses" class="s2-backbtn">← 回到課程列表</a><div class="s2-tabs">${tabs}</div>`;
+    col.prepend(top);
+    // 主圖在左、標題與資訊欄在右
+    const img = imgOf(d);
+    const head = document.createElement('div');
+    head.className = 's2-dhead' + (img ? ' has-img' : '');
+    const info = document.createElement('div');
+    info.className = 's2-dinfo';
+    ['.s2-detail-kicker', 'h3', '.s2-lead', '.s2-facts-list'].forEach(sel => { const el = col.querySelector(':scope > ' + sel); if (el) info.appendChild(el); });
+    if (img) head.innerHTML = `<figure class="s2-dimg"><img src="${esc2(img.src)}" alt="${esc2(img.alt || '')}" loading="lazy"></figure>`;
+    head.appendChild(info);
+    top.after(head);
+    // 頁尾：上一堂／下一堂
+    const prev = details[i - 1], next = details[i + 1];
+    const foot = document.createElement('div');
+    foot.className = 's2-dfoot';
+    foot.innerHTML = `<span>${prev ? `<a href="#${prev.id}">← 上一堂：${esc2(nameOf(prev))}</a>` : ''}</span>`
+      + `<a href="#courses" class="s2-backbtn">回到課程列表</a>`
+      + `<span>${next ? `<a href="#${next.id}">下一堂：${esc2(nameOf(next))} →</a>` : ''}</span>`;
+    const oldBack = col.querySelector('.s2-back'); if (oldBack) oldBack.remove();
+    col.appendChild(foot);
+  });
+
+  const hideInList = ['about', 'courses'];
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const d = details.find(x => x.id === id);
+    details.forEach(x => x.classList.toggle('on', x === d));
+    document.documentElement.classList.toggle('s2-reading', !!d);
+    hideInList.forEach(sid => { const el = document.getElementById(sid); if (el) el.style.display = d ? 'none' : ''; });
+    const target = d ? d.querySelector('.s2-dnav') || d : (id === 'courses' ? document.getElementById('courses') : null);
+    if (target) {
+      const nav = document.querySelector('.navbar');
+      const y = target.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 60) - 16;
+      window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' });
+    }
+  }
+  // 網站主題會攔截 # 連結只做捲動、不改網址，這裡先接手，讓上一頁可以回列表
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (h === '#courses' || details.some(x => '#' + x.id === h)) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (location.hash === h) route(); else location.hash = h;
+    }
+  }, true);
+  window.addEventListener('hashchange', route);
+  route();
 })();
 
 </script>
