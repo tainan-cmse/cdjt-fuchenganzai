@@ -360,13 +360,18 @@ const IMAGE_OVERRIDES = {                                          // 課程編�
 };
 const TIME_OVERRIDES = {                                           // 課程編號 → 卡片上顯示的時間（不改試算表）
   'C20261211-1917': '09:30–12:30',
+  'C20261214-DCA0': '時間待公布',
   'C20261219-A966': '14:00–16:00',   // 潁川陳氏名人錄，試算表結束時間填成 4:00，12/29 確認為 16:00
 };
 const EXTRA_COURSES = [                                            // 試算表沒有單獨一筆、要在網頁上另外列一張卡的課
   { id: 'X-20270130-chaxi', title: '茶席', date: '2027-01-30', startTime: '15:00', endTime: '17:00', unit: 'Grace（陳澤第 13 代孫）',
     intro: '一句『坐下來泡茶啊～』，說的是茶，留的是人。過年前，由陳澤第 13 代孫 Grace 擔任奉茶主人，在家廟裡奉上陳澤故鄉漳州的白芽奇蘭。' },
 ];
-const INTRO_OVERRIDES = {                                          // 課程編號 → 卡片上顯示的簡介（不改試算表）
+const UNIT_OVERRIDES = {                                           // 課程編號 → 卡片上顯示的單位；空字串＝不顯示
+  'C20261214-DCA0': '',   // 表演者未定，ewen 12/31 要求先拿掉
+};
+const INTRO_OVERRIDES = {                                          // 課程編號 → 卡片上顯示的簡介（不改試算表）；空字串＝不顯示
+  'C20261214-DCA0': '',   // 3/13 簡介未填，ewen 12/31 要求先拿掉
   'C20261211-1917': '陳德聚堂的牆上題著「禴祀」與「蒸嘗」，提醒子孫四季都記得祖先。過年前，跟著黃榮文老師在家廟親手做一隻茶寵，帶回自己家的茶桌。',
 };
 const SIGNUP_LINKS = {                                             // 課程編號 → Accupass 報名網址
@@ -409,7 +414,7 @@ const PLANNED = [                                                  // 還沒定�
       const time = TIME_OVERRIDES[c.id] || (c.startTime ? c.startTime + (c.endTime ? '–' + c.endTime : '') : '');
       const when = [c.date, time].filter(Boolean).join(' ') + (Number(c.sessions) > 1 ? `（共 ${c.sessions} 堂）` : '');
       const link = SIGNUP_LINKS[c.id];
-      const intro = String(INTRO_OVERRIDES[c.id] || c.intro); const short = intro.length > 140 ? intro.slice(0, 140) + '…' : intro;
+      const intro = String(c.id in INTRO_OVERRIDES ? INTRO_OVERRIDES[c.id] : c.intro); const short = intro.length > 140 ? intro.slice(0, 140) + '…' : intro;
       return `<div class="item features-image col-12 col-md-6 col-lg-4"><div class="item-wrapper">
         ${Array.isArray(IMAGE_OVERRIDES[c.id])
           ? `<div class="item-img poster s2-slides">${IMAGE_OVERRIDES[c.id].map(o => `<figure><img src="${esc(o.src)}" alt="${esc(o.alt)}" loading="lazy">${o.label ? `<figcaption>${esc(o.label)}</figcaption>` : ''}</figure>`).join('')}</div><div class="s2-slide-hint">← 左右滑動看 ${IMAGE_OVERRIDES[c.id].length} 張 →</div>`
@@ -418,8 +423,8 @@ const PLANNED = [                                                  // 還沒定�
           : `<div class="item-img"><img src="${img ? 'https://drive.google.com/thumbnail?id=' + img + '&sz=w800' : 'assets/images/learn2027-banner.jpg'}" alt="${esc(TITLE_OVERRIDES[c.id] || c.title)}" loading="lazy"></div>`}
         <div class="item-content">
           <h5 class="item-title mbr-fonts-style display-5"><strong>${esc(TITLE_OVERRIDES[c.id] || c.title)}</strong></h5>
-          <h6 class="item-subtitle mbr-fonts-style mt-1 display-7"><em>${esc(when)}${c.unit ? '｜' + esc(c.unit) : ''}</em></h6>
-          <p class="mbr-text mbr-fonts-style mt-3 display-4">${esc(short).replace(/\n/g, '<br>')}</p>
+          <h6 class="item-subtitle mbr-fonts-style mt-1 display-7"><em>${esc(when)}${(c.id in UNIT_OVERRIDES ? UNIT_OVERRIDES[c.id] : c.unit) ? '｜' + esc(c.id in UNIT_OVERRIDES ? UNIT_OVERRIDES[c.id] : c.unit) : ''}</em></h6>
+          ${short.trim() ? `<p class="mbr-text mbr-fonts-style mt-3 display-4">${esc(short).replace(/\n/g, '<br>')}</p>` : ''}
         </div>
         <div class="mbr-section-btn item-footer mt-2">${DETAIL_LINKS[c.id] ? `<a href="${esc(DETAIL_LINKS[c.id])}" class="btn btn-secondary item-btn display-7">完整介紹</a> ` : ''}${link
           ? `<a href="${esc(link)}" class="btn btn-primary item-btn display-7" target="_blank">報名去</a>`
