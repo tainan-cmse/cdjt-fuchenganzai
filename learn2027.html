@@ -467,6 +467,15 @@
    之後要調整，只需要改這一段設定
    ===================================================================== */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbw8oLVXE9eOWDf_uwerU5KoDO8DKkw1OV8_pkAyRsYWU3j0ZXf6ZSsOAluJjSIn7tYh/exec';
+const AUTO_UPDATE = false;   // false＝不自動讀填報表，只顯示下面 PUBLISHED_COURSES 這份固定清單（ewen 2027-01-01 要求：新填報或修改要他同意才上網站）
+const PUBLISHED_COURSES = [   // 2027-01-01 從填報表抓下來的固定版本；要公開新課或更新內容時，把那筆加進來或改這裡
+  {"id": "C20261207-307E", "title": "彩繪新生培訓專場(聯繫不到人)", "date": "2027-03-14", "startTime": "13:30", "endTime": "17:30", "sessions": "3", "sessionText": "第1堂 2027-03-14 13:30–17:30 補土/打磨/上底漆/刺稿/印堵頭稿/墨線描稿\n第2堂 2027-03-21 13:30–17:30 堵頭屯色/疊色\n第3堂 2027-03-28 13:30–17:30 堵仁繪製/油彩搨色", "intro": "寺廟彩繪著重「從做中學」，本課程目的在推廣與培養有心從事此項傳統技藝的年輕人。提供學員寺廟彩繪技法入門教學，包含圖稿謄描、開墨線、疊色、搨色等基礎技法。課程最終將完成一個完整的樑枋作品。有心繼續學習的學員，老師亦提供實習機會。", "unit": "蓬萊齋", "imageUrl": "https://drive.google.com/file/d/1HWH1rhe0dxK8U88ni93h1W6Nd0LU5nrR/view\nhttps://drive.google.com/file/d/1pGD-vwOh5ZbIUnO8qxKD8e0Z8Odfkovl/view\nhttps://drive.google.com/file/d/1eoM80L68_dYJkrd1v8w9wWrlqAyettbr/view\nhttps://drive.google.com/file/d/1RKqnRyWeZhpjGifFOG2pnncE9LdTbaA4/view"},
+  {"id": "C20261211-1917", "title": "茶蟲(課程正式名稱待定)", "date": "2027-01-30", "startTime": "10:00", "endTime": "16:30", "sessions": "1", "intro": "上午體驗茶蟲制作，下午品茶", "unit": "原本藝術"},
+  {"id": "C20261214-3FCB", "title": "東寧史背後的府城廟宇", "date": "2027-02-20", "startTime": "14:00", "endTime": "16:00", "sessions": "1", "intro": "臺灣的歷史，臺南的起點。\n\n身為臺南人，陳耀昌醫師晚年走遍府城大小廟宇，寫下《府城廟宇背後的東寧史》。他相信，寺廟所在之處，往往正是先民紀念一段可歌可泣史實的現場；只是歷經朝代更迭、政權刻意抹除，加上年代久遠，先人建廟的初衷逐漸被遺忘，甚至遭到扭曲。\n\n陳醫師的宏願，是完成全臺灣寺廟的踏查紀錄，而他選擇從家鄉臺南出發。可惜臺南篇才剛完成，他便與世長辭，留下這份未竟之事。\n\n這次我們邀請林建農老師，以他對歷史的觀察，與大家一起走讀、一起共講。從府城的廟宇出發，追溯東寧時代的人與事，再次看見這段歷史與臺灣故事的開端究竟如何關連。", "unit": "誠美社企"},
+  {"id": "C20261214-DCA0", "title": "Jazz表演（未定）", "date": "2027-03-13", "sessions": "1", "intro": "📌 活動流程｜\n", "unit": "kanjikawa"},
+  {"id": "C20261219-A966", "title": "潁川陳氏名人錄(課程正式名稱待定)", "date": "2027-02-26", "startTime": "14:00", "endTime": "04:00", "sessions": "1", "intro": "陳家神主牌名人故事，陳德聚堂深度導覽。上古八大姓氏", "unit": "誠美社企"},
+  {"id": "C20261231-9113", "title": "憨番2", "date": "2027-03-06", "startTime": "14:00", "endTime": "17:00", "sessions": "1", "intro": "一座古蹟蘊藏著無數故事，首先是靈魂人物，接著是圍繞著這些人物的故事。在這堂課中，我們從觀察古蹟中常見的「憨番」為切入點。\n✧從材料，交趾陶、木材、泥塑或剪黏等技藝在人物表現，\n✧從故事，我們從陳德聚堂開始延伸到自己的故事，\n✧從觀察，回想故事中的自己，捏塑出屬於自己的模樣。\n\n", "unit": "原本藝術", "imageUrl": "https://drive.google.com/file/d/1DP07-1gbNyIpz8yH5VclfVsGsMZp1L7O/view"}
+];
 const SEASON_FROM = '2027-01-01', SEASON_TO = '2027-04-30';   // 第二季期間
 const REQUIRED = ['title', 'date', 'intro'];                      // 這幾欄都填了才公開
 const HIDE_IDS = [];                                               // 不公開的課程編號
@@ -543,7 +552,7 @@ const PLANNED = [                                                  // 還沒定�
         <div class="mbr-section-btn item-footer mt-2">${p.detail ? `<a href="${esc(p.detail)}" class="btn btn-secondary item-btn display-7">完整介紹</a> ` : ''}<a class="btn btn-primary item-btn display-7" aria-disabled="true">報名即將開放</a></div>
       </div></div>`).join('');
   list.innerHTML = planned([]);
-  fetch(ENDPOINT + '?action=list').then(r => r.json()).then(out => {
+  (AUTO_UPDATE ? fetch(ENDPOINT + '?action=list').then(r => r.json()) : Promise.resolve({ courses: PUBLISHED_COURSES })).then(out => {
     const cs = (out && out.courses || []).concat(EXTRA_COURSES)
       .map(c => Object.assign({}, c, { title: String(c.title || '').replace(/\s*[（(]\s*課程正式名稱待定\s*[)）]/g, '').trim() }))   // 課名裡的「(課程正式名稱待定)」不顯示
       .map(c => DATE_OVERRIDES[c.id] ? Object.assign({}, c, { date: DATE_OVERRIDES[c.id], sessionText: '' }) : c)
