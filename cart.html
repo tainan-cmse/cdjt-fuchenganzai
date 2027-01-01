@@ -84,8 +84,7 @@
                 <p class="mbr-text align-right links mbr-fonts-style display-4">陳德聚堂<br>維護管理與製作｜誠美社會企業、府城甘哉<br><a href="https://tainan-cmse.github.io/cdjt1661/daolan/" class="text-reset" style="text-decoration:underline">總幹事 編輯台</a><br><a href="policy.html#guide" class="text-reset" style="text-decoration:underline">購物須知</a>　<a href="policy.html#returns" class="text-reset" style="text-decoration:underline">退換貨政策</a>　<a href="policy.html#privacy" class="text-reset" style="text-decoration:underline">隱私權條款</a>　<a href="policy.html#terms" class="text-reset" style="text-decoration:underline">服務條款</a></p>
             </div>
         </div>
-        <!-- <div class="media-container-row">
-            <div class="col-md-12"> -->
+        
         <div class="footer-lower">
             <div class="media-container-row">
                 <div class="col-md-12">
@@ -112,8 +111,7 @@
                     </div>
                 </div>
             </div>
-            <!-- </div>
-            </div> -->
+            
         </div>
 
     </div>
@@ -134,34 +132,6 @@
 <a class="cart-fab" href="cart.html">購物車<b data-cart-count style="display:none">0</b></a>
 <script src="assets/shop/products.js?v=2026122802"></script>
 <script src="assets/shop/cart.js?v=2026122510"></script>
-<script>
-var E=Cart.esc,C=Cart.config,PK=C.pickup||{},cv=document.getElementById('cv');
-var DV='home';   // 取貨方式：home 宅配、pickup 柑仔店自取
-var PM=C.payMethods||['ecpay'],ready=!!C.checkoutUrl&&C.backendReady!==false&&PM.length>0&&(!C.testOnly||/[?&]test=1/.test(location.search));
-function render(){var L=Cart.lines();
-if(!L.length){cv.innerHTML='<div class="empty">購物車是空的。<br><br><a class="s-btn" href="shop.html">去逛逛</a></div>';return;}
-var rows=L.map(function(l){return '<div class="c-line"><img src="'+E(l.p.img)+'" alt=""><div><a href="product.html?id='+E(l.p.id)+'"><b>'+E(l.p.name)+'</b></a><br><small>'+Cart.money(l.p.price)+'</small><br><span class="qty"><button onclick="Cart.setQty(\''+E(l.p.id)+'\','+(l.qty-1)+');render()">−</button><span>'+l.qty+'</span><button onclick="Cart.setQty(\''+E(l.p.id)+'\','+(l.qty+1)+');render()">+</button></span><br><button class="rm" onclick="Cart.setQty(\''+E(l.p.id)+'\',0);render()">移除</button></div><b>'+Cart.money(l.p.price*l.qty)+'</b></div>';}).join('');
-var dlv=PK.enabled?'<fieldset class="dlv"><legend>取貨方式</legend>'+
-'<label class="dlv-opt"><input type="radio" name="dlv" value="home" onchange="setDelivery(this.value)"'+(DV==='home'?' checked':'')+'><span><b>宅配到府</b><small>運費 '+Cart.money(C.shipping)+(C.freeShippingOver?'，商品滿 '+Cart.money(C.freeShippingOver)+' 免運':'')+'</small></span></label>'+
-'<label class="dlv-opt"><input type="radio" name="dlv" value="pickup" onchange="setDelivery(this.value)"'+(DV==='pickup'?' checked':'')+'><span><b>柑仔店自取</b><small>免運費，到陳德聚堂取貨</small></span></label></fieldset>'+
-'<div class="dlv-info" id="pkinfo">取貨地點：'+E(PK.place)+'<br>開放時間：'+E(PK.hours)+'<br>商品備好後我們會通知你，收到通知再來取貨。</div>':'';
-cv.innerHTML='<div class="cart-layout"><div>'+rows+'</div><div class="box">'+dlv+'<div class="sum-row"><span>小計</span><span id="s-sub"></span></div><div class="sum-row"><span>運費</span><span id="s-ship"></span></div><div class="note" id="s-free"></div><div class="sum-row total"><span>總計</span><span id="s-total"></span></div>'+
-'<form id="co" onsubmit="return checkout(event)"><label id="l-name" for="f-name">收件人姓名</label><input id="f-name" name="name" required autocomplete="name"><label for="f-phone">手機</label><input id="f-phone" name="phone" required inputmode="tel" pattern="09[0-9]{8}" placeholder="0912345678" autocomplete="tel"><label for="f-email">Email（寄訂單確認）</label><input id="f-email" name="email" type="email" required autocomplete="email"><div id="f-addr"><label for="f-address">收件地址</label><input id="f-address" name="address" required autocomplete="street-address"></div><label for="f-note">備註</label><textarea id="f-note" name="note" rows="2"></textarea>'+
-(ready?PM.map(function(m){return '<p style="margin-top:.8rem"><button class="s-btn'+(m==='linepay'?' lp':'')+'" style="width:100%" name="pay" value="'+m+'">'+({linepay:'用 LINE Pay 付款',newebpay:'前往付款（信用卡／LINE Pay 等）'}[m]||'信用卡／ATM 付款')+'</button></p>';}).join(''):'<p style="margin-top:1rem"><button class="s-btn" style="width:100%" disabled>線上付款準備中</button></p>')+'<div class="note">'+'送出訂單表示你同意<a href="policy.html#terms">服務條款</a>和<a href="policy.html#privacy">隱私權條款</a>。<br>'+(ready?'按下後會轉到付款頁面，本站不會經手你的卡號或帳戶。':'LINE Pay 付款開通後即可在此付款。')+'</div></form></div></div>';
-update();}
-/* 切換取貨方式只更新金額和欄位，不重畫表單，已經填的資料會留著 */
-function update(){var t=Cart.totals(DV),pk=DV==='pickup',g=function(id){return document.getElementById(id);};
-g('s-sub').textContent=Cart.money(t.sub);g('s-ship').textContent=t.ship?Cart.money(t.ship):(pk?'自取免運':'免運');g('s-total').textContent=Cart.money(t.total);
-g('s-free').textContent=C.freeShippingOver&&t.ship>0?'再買 '+Cart.money(C.freeShippingOver-t.sub)+' 就免運':'';g('s-free').hidden=!g('s-free').textContent;
-g('l-name').textContent=pk?'取貨人姓名':'收件人姓名';g('f-addr').hidden=pk;g('f-address').disabled=pk;if(g('pkinfo'))g('pkinfo').hidden=!pk;}
-function setDelivery(v){DV=v==='pickup'&&PK.enabled?'pickup':'home';update();}
-function checkout(e){e.preventDefault();if(!ready)return false;var f=e.target,d={};new FormData(f).forEach(function(v,k){d[k]=v;});d.pay=(e.submitter&&e.submitter.value)||PM[0];
-d.delivery=DV;d.total=Cart.totals(DV).total;
-d.items=Cart.lines().map(function(l){return{id:l.p.id,qty:l.qty};});
-/* 送到後端：後端依商品代號和取貨方式重新計價，和 d.total（畫面上的總計）不同就不成立訂單，相同才轉到金流付款頁 */
-var form=document.createElement('form');form.method='POST';form.action=C.checkoutUrl;
-var i=document.createElement('input');i.type='hidden';i.name='order';i.value=JSON.stringify(d);form.appendChild(i);document.body.appendChild(form);form.submit();return false;}
-render();
-</script>
+<script>var E=Cart.esc,C=Cart.config,PK=C.pickup||{},cv=document.getElementById("cv"),DV="home",PM=C.payMethods||["ecpay"],ready=!!C.checkoutUrl&&!1!==C.backendReady&&PM.length>0&&(!C.testOnly||/[?&]test=1/.test(location.search));function render(){var e=Cart.lines();if(e.length){var t=e.map(function(e){return'<div class="c-line"><img src="'+E(e.p.img)+'" alt=""><div><a href="product.html?id='+E(e.p.id)+'"><b>'+E(e.p.name)+"</b></a><br><small>"+Cart.money(e.p.price)+'</small><br><span class="qty"><button onclick="Cart.setQty(\''+E(e.p.id)+"',"+(e.qty-1)+');render()">−</button><span>'+e.qty+"</span><button onclick=\"Cart.setQty('"+E(e.p.id)+"',"+(e.qty+1)+');render()">+</button></span><br><button class="rm" onclick="Cart.setQty(\''+E(e.p.id)+"',0);render()\">移除</button></div><b>"+Cart.money(e.p.price*e.qty)+"</b></div>"}).join(""),a=PK.enabled?'<fieldset class="dlv"><legend>取貨方式</legend><label class="dlv-opt"><input type="radio" name="dlv" value="home" onchange="setDelivery(this.value)"'+("home"===DV?" checked":"")+"><span><b>宅配到府</b><small>運費 "+Cart.money(C.shipping)+(C.freeShippingOver?"，商品滿 "+Cart.money(C.freeShippingOver)+" 免運":"")+'</small></span></label><label class="dlv-opt"><input type="radio" name="dlv" value="pickup" onchange="setDelivery(this.value)"'+("pickup"===DV?" checked":"")+'><span><b>柑仔店自取</b><small>免運費，到陳德聚堂取貨</small></span></label></fieldset><div class="dlv-info" id="pkinfo">取貨地點：'+E(PK.place)+"<br>開放時間："+E(PK.hours)+"<br>商品備好後我們會通知你，收到通知再來取貨。</div>":"";cv.innerHTML='<div class="cart-layout"><div>'+t+'</div><div class="box">'+a+'<div class="sum-row"><span>小計</span><span id="s-sub"></span></div><div class="sum-row"><span>運費</span><span id="s-ship"></span></div><div class="note" id="s-free"></div><div class="sum-row total"><span>總計</span><span id="s-total"></span></div><form id="co" onsubmit="return checkout(event)"><label id="l-name" for="f-name">收件人姓名</label><input id="f-name" name="name" required autocomplete="name"><label for="f-phone">手機</label><input id="f-phone" name="phone" required inputmode="tel" pattern="09[0-9]{8}" placeholder="0912345678" autocomplete="tel"><label for="f-email">Email（寄訂單確認）</label><input id="f-email" name="email" type="email" required autocomplete="email"><div id="f-addr"><label for="f-address">收件地址</label><input id="f-address" name="address" required autocomplete="street-address"></div><label for="f-note">備註</label><textarea id="f-note" name="note" rows="2"></textarea>'+(ready?PM.map(function(e){return'<p style="margin-top:.8rem"><button class="s-btn'+("linepay"===e?" lp":"")+'" style="width:100%" name="pay" value="'+e+'">'+({linepay:"用 LINE Pay 付款",newebpay:"前往付款（信用卡／LINE Pay 等）"}[e]||"信用卡／ATM 付款")+"</button></p>"}).join(""):'<p style="margin-top:1rem"><button class="s-btn" style="width:100%" disabled>線上付款準備中</button></p>')+'<div class="note">送出訂單表示你同意<a href="policy.html#terms">服務條款</a>和<a href="policy.html#privacy">隱私權條款</a>。<br>'+(ready?"按下後會轉到付款頁面，本站不會經手你的卡號或帳戶。":"LINE Pay 付款開通後即可在此付款。")+"</div></form></div></div>",update()}else cv.innerHTML='<div class="empty">購物車是空的。<br><br><a class="s-btn" href="shop.html">去逛逛</a></div>'}function update(){var e=Cart.totals(DV),t="pickup"===DV,a=function(e){return document.getElementById(e)};a("s-sub").textContent=Cart.money(e.sub),a("s-ship").textContent=e.ship?Cart.money(e.ship):t?"自取免運":"免運",a("s-total").textContent=Cart.money(e.total),a("s-free").textContent=C.freeShippingOver&&e.ship>0?"再買 "+Cart.money(C.freeShippingOver-e.sub)+" 就免運":"",a("s-free").hidden=!a("s-free").textContent,a("l-name").textContent=t?"取貨人姓名":"收件人姓名",a("f-addr").hidden=t,a("f-address").disabled=t,a("pkinfo")&&(a("pkinfo").hidden=!t)}function setDelivery(e){DV="pickup"===e&&PK.enabled?"pickup":"home",update()}function checkout(e){if(e.preventDefault(),!ready)return!1;var t=e.target,a={};new FormData(t).forEach(function(e,t){a[t]=e}),a.pay=e.submitter&&e.submitter.value||PM[0],a.delivery=DV,a.total=Cart.totals(DV).total,a.items=Cart.lines().map(function(e){return{id:e.p.id,qty:e.qty}});var n=document.createElement("form");n.method="POST",n.action=C.checkoutUrl;var i=document.createElement("input");return i.type="hidden",i.name="order",i.value=JSON.stringify(a),n.appendChild(i),document.body.appendChild(n),n.submit(),!1}render();</script>
 </body>
 </html>

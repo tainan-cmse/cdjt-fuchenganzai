@@ -87,8 +87,7 @@
                 <p class="mbr-text align-right links mbr-fonts-style display-4">陳德聚堂<br>維護管理與製作｜誠美社會企業、府城甘哉<br><a href="https://tainan-cmse.github.io/cdjt1661/daolan/" class="text-reset" style="text-decoration:underline">總幹事 編輯台</a><br><a href="policy.html#guide" class="text-reset" style="text-decoration:underline">購物須知</a>　<a href="policy.html#returns" class="text-reset" style="text-decoration:underline">退換貨政策</a>　<a href="policy.html#privacy" class="text-reset" style="text-decoration:underline">隱私權條款</a>　<a href="policy.html#terms" class="text-reset" style="text-decoration:underline">服務條款</a></p>
             </div>
         </div>
-        <!-- <div class="media-container-row">
-            <div class="col-md-12"> -->
+        
         <div class="footer-lower">
             <div class="media-container-row">
                 <div class="col-md-12">
@@ -115,8 +114,7 @@
                     </div>
                 </div>
             </div>
-            <!-- </div>
-            </div> -->
+            
         </div>
 
     </div>
@@ -137,11 +135,6 @@
 <a class="cart-fab" href="cart.html">購物車<b data-cart-count style="display:none">0</b></a>
 <script src="assets/shop/products.js?v=2026122802"></script>
 <script src="assets/shop/cart.js?v=2026122510"></script>
-<script>
-var qs=new URLSearchParams(location.search),no=qs.get('no'),PK=Cart.config.pickup||{};
-if(qs.get('pickup')==='1')document.getElementById('tmsg').innerHTML='你選了柑仔店自取。商品備好後我們會通知你，收到通知再來取貨。<br>取貨地點：'+Cart.esc(PK.place)+'<br>開放時間：'+Cart.esc(PK.hours);
-if(no){document.getElementById('tno').innerHTML='訂單編號：<b>'+Cart.esc(no)+'</b>';
- try{if(localStorage.getItem('cdjt_last_paid')!==no){Cart.clear();localStorage.setItem('cdjt_last_paid',no);}}catch(e){}}
-</script>
+<script>var qs=new URLSearchParams(location.search),no=qs.get("no"),PK=Cart.config.pickup||{};if("1"===qs.get("pickup")&&(document.getElementById("tmsg").innerHTML="你選了柑仔店自取。商品備好後我們會通知你，收到通知再來取貨。<br>取貨地點："+Cart.esc(PK.place)+"<br>開放時間："+Cart.esc(PK.hours)),no){document.getElementById("tno").innerHTML="訂單編號：<b>"+Cart.esc(no)+"</b>";try{localStorage.getItem("cdjt_last_paid")!==no&&(Cart.clear(),localStorage.setItem("cdjt_last_paid",no))}catch(t){}}</script>
 </body>
 </html>

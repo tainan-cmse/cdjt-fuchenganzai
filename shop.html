@@ -107,8 +107,7 @@
                 <p class="mbr-text align-right links mbr-fonts-style display-4">陳德聚堂<br>維護管理與製作｜誠美社會企業、府城甘哉<br><a href="https://tainan-cmse.github.io/cdjt1661/daolan/" class="text-reset" style="text-decoration:underline">總幹事 編輯台</a><br><a href="policy.html#guide" class="text-reset" style="text-decoration:underline">購物須知</a>　<a href="policy.html#returns" class="text-reset" style="text-decoration:underline">退換貨政策</a>　<a href="policy.html#privacy" class="text-reset" style="text-decoration:underline">隱私權條款</a>　<a href="policy.html#terms" class="text-reset" style="text-decoration:underline">服務條款</a></p>
             </div>
         </div>
-        <!-- <div class="media-container-row">
-            <div class="col-md-12"> -->
+        
         <div class="footer-lower">
             <div class="media-container-row">
                 <div class="col-md-12">
@@ -135,8 +134,7 @@
                     </div>
                 </div>
             </div>
-            <!-- </div>
-            </div> -->
+            
         </div>
 
     </div>
@@ -159,28 +157,6 @@
 <script src="assets/shop/cart.js?v=2026122510"></script>
 <script src="assets/shop/stage.js?v=2026122670"></script>
 <script src="assets/shop/stories.js?v=2026122702"></script>
-<script>
-var E=Cart.esc,P=Cart.products;
-function btn(p){var out=p.stock===0;return '<button class="s-btn" '+(out?'disabled':'')+' onclick="Cart.add(\''+E(p.id)+'\')">'+(out?'已售完':'加入購物車')+'</button>';}
-var set=Cart.find('mg-set-spring');
-if(set){var sum=['mg-doorsticker','mg-hongbao','mg-sticker'].reduce(function(t,i){var x=Cart.find(i);return t+(x?x.price:0);},0);
-document.getElementById('feat').innerHTML='<a href="product.html?id='+E(set.id)+'" aria-label="'+E(set.name)+'">'+Stage(set.id)+'</a><div class="sx-feat-body"><div class="sx-eyebrow">'+E(set.tag||'')+'</div><h2 class="sx-serif">'+E(set.name)+'</h2>'+Story.hook(set.id)+'<ul><li>門神門貼一對（A3）</li><li>門神紅包袋 11 個（三款）</li><li>門神小貼紙一對</li></ul><div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="sx-serif" style="font-size:34px;font-weight:700">'+Cart.money(set.price)+'</span>'+(sum>set.price?'<span class="sx-was">分開買 '+Cart.money(sum)+'</span>':'')+'</div><div>'+btn(set)+'</div></div>';}
-// 組合：原價由單品價格加總，改單品價格這裡會跟著變
-var SETS={'mg-set-safe':['mg-omamori','mg-ribbon'],'mg-set-desk':['mg-folder','mg-scratchcard','mg-sticker'],'mg-set-all':['mg-doorsticker','mg-hongbao','mg-omamori','mg-ribbon','mg-folder','mg-scratchcard','mg-sticker']};
-document.getElementById('sets').innerHTML=Object.keys(SETS).map(function(id){var p=Cart.find(id);if(!p)return '';var t=SETS[id].reduce(function(a,i){var x=Cart.find(i);return a+(x?x.price:0);},0),u='product.html?id='+E(id);
-return '<article class="sx-card"><a href="'+u+'" aria-label="'+E(p.name)+'">'+Stage(id)+'</a><div class="sx-info"><div><div class="sx-no">'+E(p.tag||'')+'</div><h3 class="sx-serif"><a href="'+u+'">'+E(p.name)+'</a></h3>'+Story.hook(id)+'<div class="sx-spec">'+E(p.spec||'')+'</div></div><div class="sx-buy"><span><span class="sx-price sx-serif">'+Cart.money(p.price)+'</span>'+(t>p.price?' <span class="sx-was">分開買 '+Cart.money(t)+'</span>':'')+'</span>'+btn(p)+'</div></div></article>';}).join('');
-var n=0;
-document.getElementById('grid').innerHTML=P.filter(function(p){return p.id.indexOf('mg-set-')!==0&&!p.hidden&&!p.extra;}).map(function(p){n++;var u='product.html?id='+E(p.id);
-return '<article class="sx-card"><a href="'+u+'" aria-label="'+E(p.name)+'">'+Stage(p.id)+'</a><div class="sx-info"><div><div class="sx-no">'+('0'+n).slice(-2)+'・'+E(p.tag||'')+'</div><h3 class="sx-serif"><a href="'+u+'">'+E(p.name)+'</a></h3>'+Story.hook(p.id)+'<div class="sx-spec">'+E(p.spec||p.short||'')+'</div></div><div class="sx-buy"><span class="sx-price sx-serif">'+Cart.money(p.price)+'</span>'+btn(p)+'</div></div></article>';}).join('');
-// 特別款：蓋一層霧面，點了才看清楚（products.js 裡 extra: true 的商品）
-var xp=P.filter(function(p){return p.extra&&!p.hidden;})[0];
-if(xp){var xu='product.html?id='+E(xp.id);
-document.getElementById('extra').innerHTML='<div class="xd"><div class="xd-in" id="xd-in" inert><a href="'+xu+'" aria-label="'+E(xp.name)+'">'+Stage(xp.id)+'</a><div class="xd-body"><div class="sx-eyebrow">'+E(xp.tag||'')+'</div><h2 class="sx-serif" tabindex="-1">'+E(xp.name)+'</h2>'+Story.hook(xp.id)+'<p>'+E(xp.short)+'</p><div class="sx-spec">'+E(xp.spec||'')+'</div><div class="xd-buy"><span class="sx-price sx-serif">'+Cart.money(xp.price)+'</span>'+btn(xp)+'</div></div></div>'
-+'<button class="xd-mist sx-serif" type="button" aria-expanded="false" aria-controls="xd-in">特別款</button></div>';
-var xb=document.querySelector('.xd-mist');xb.onclick=function(){var n=document.getElementById('xd-in');xb.parentNode.classList.add('open');xb.setAttribute('aria-expanded','true');n.removeAttribute('inert');n.querySelector('h2').focus({preventScroll:true});setTimeout(function(){xb.hidden=true;},700);};}
-var last=Story.latest();if(last)document.getElementById('story').innerHTML=Story.block(last,true);
-document.getElementById('course').innerHTML=Story.course();
-document.getElementById('cta-course').outerHTML=Story.courseBtn('s-btn ghost');
-</script>
+<script>var E=Cart.esc,P=Cart.products;function btn(e){var s=0===e.stock;return'<button class="s-btn" '+(s?"disabled":"")+" onclick=\"Cart.add('"+E(e.id)+"')\">"+(s?"已售完":"加入購物車")+"</button>"}var set=Cart.find("mg-set-spring");if(set){var sum=["mg-doorsticker","mg-hongbao","mg-sticker"].reduce(function(e,s){var t=Cart.find(s);return e+(t?t.price:0)},0);document.getElementById("feat").innerHTML='<a href="product.html?id='+E(set.id)+'" aria-label="'+E(set.name)+'">'+Stage(set.id)+'</a><div class="sx-feat-body"><div class="sx-eyebrow">'+E(set.tag||"")+'</div><h2 class="sx-serif">'+E(set.name)+"</h2>"+Story.hook(set.id)+'<ul><li>門神門貼一對（A3）</li><li>門神紅包袋 11 個（三款）</li><li>門神小貼紙一對</li></ul><div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="sx-serif" style="font-size:34px;font-weight:700">'+Cart.money(set.price)+"</span>"+(sum>set.price?'<span class="sx-was">分開買 '+Cart.money(sum)+"</span>":"")+"</div><div>"+btn(set)+"</div></div>"}var SETS={"mg-set-safe":["mg-omamori","mg-ribbon"],"mg-set-desk":["mg-folder","mg-scratchcard","mg-sticker"],"mg-set-all":["mg-doorsticker","mg-hongbao","mg-omamori","mg-ribbon","mg-folder","mg-scratchcard","mg-sticker"]};document.getElementById("sets").innerHTML=Object.keys(SETS).map(function(e){var s=Cart.find(e);if(!s)return"";var t=SETS[e].reduce(function(e,s){var t=Cart.find(s);return e+(t?t.price:0)},0),a="product.html?id="+E(e);return'<article class="sx-card"><a href="'+a+'" aria-label="'+E(s.name)+'">'+Stage(e)+'</a><div class="sx-info"><div><div class="sx-no">'+E(s.tag||"")+'</div><h3 class="sx-serif"><a href="'+a+'">'+E(s.name)+"</a></h3>"+Story.hook(e)+'<div class="sx-spec">'+E(s.spec||"")+'</div></div><div class="sx-buy"><span><span class="sx-price sx-serif">'+Cart.money(s.price)+"</span>"+(t>s.price?' <span class="sx-was">分開買 '+Cart.money(t)+"</span>":"")+"</span>"+btn(s)+"</div></div></article>"}).join("");var n=0;document.getElementById("grid").innerHTML=P.filter(function(e){return 0!==e.id.indexOf("mg-set-")&&!e.hidden&&!e.extra}).map(function(e){n++;var s="product.html?id="+E(e.id);return'<article class="sx-card"><a href="'+s+'" aria-label="'+E(e.name)+'">'+Stage(e.id)+'</a><div class="sx-info"><div><div class="sx-no">'+("0"+n).slice(-2)+"・"+E(e.tag||"")+'</div><h3 class="sx-serif"><a href="'+s+'">'+E(e.name)+"</a></h3>"+Story.hook(e.id)+'<div class="sx-spec">'+E(e.spec||e.short||"")+'</div></div><div class="sx-buy"><span class="sx-price sx-serif">'+Cart.money(e.price)+"</span>"+btn(e)+"</div></div></article>"}).join("");var xp=P.filter(function(e){return e.extra&&!e.hidden})[0];if(xp){var xu="product.html?id="+E(xp.id);document.getElementById("extra").innerHTML='<div class="xd"><div class="xd-in" id="xd-in" inert><a href="'+xu+'" aria-label="'+E(xp.name)+'">'+Stage(xp.id)+'</a><div class="xd-body"><div class="sx-eyebrow">'+E(xp.tag||"")+'</div><h2 class="sx-serif" tabindex="-1">'+E(xp.name)+"</h2>"+Story.hook(xp.id)+"<p>"+E(xp.short)+'</p><div class="sx-spec">'+E(xp.spec||"")+'</div><div class="xd-buy"><span class="sx-price sx-serif">'+Cart.money(xp.price)+"</span>"+btn(xp)+'</div></div></div><button class="xd-mist sx-serif" type="button" aria-expanded="false" aria-controls="xd-in">特別款</button></div>';var xb=document.querySelector(".xd-mist");xb.onclick=function(){var e=document.getElementById("xd-in");xb.parentNode.classList.add("open"),xb.setAttribute("aria-expanded","true"),e.removeAttribute("inert"),e.querySelector("h2").focus({preventScroll:!0}),setTimeout(function(){xb.hidden=!0},700)}}var last=Story.latest();last&&(document.getElementById("story").innerHTML=Story.block(last,!0)),document.getElementById("course").innerHTML=Story.course(),document.getElementById("cta-course").outerHTML=Story.courseBtn("s-btn ghost");</script>
 </body>
 </html>

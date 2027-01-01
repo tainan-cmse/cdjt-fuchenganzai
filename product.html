@@ -85,8 +85,7 @@
                 <p class="mbr-text align-right links mbr-fonts-style display-4">陳德聚堂<br>維護管理與製作｜誠美社會企業、府城甘哉<br><a href="https://tainan-cmse.github.io/cdjt1661/daolan/" class="text-reset" style="text-decoration:underline">總幹事 編輯台</a><br><a href="policy.html#guide" class="text-reset" style="text-decoration:underline">購物須知</a>　<a href="policy.html#returns" class="text-reset" style="text-decoration:underline">退換貨政策</a>　<a href="policy.html#privacy" class="text-reset" style="text-decoration:underline">隱私權條款</a>　<a href="policy.html#terms" class="text-reset" style="text-decoration:underline">服務條款</a></p>
             </div>
         </div>
-        <!-- <div class="media-container-row">
-            <div class="col-md-12"> -->
+        
         <div class="footer-lower">
             <div class="media-container-row">
                 <div class="col-md-12">
@@ -113,8 +112,7 @@
                     </div>
                 </div>
             </div>
-            <!-- </div>
-            </div> -->
+            
         </div>
 
     </div>
@@ -137,12 +135,6 @@
 <script src="assets/shop/cart.js?v=2026122510"></script>
 <script src="assets/shop/stage.js?v=2026122670"></script>
 <script src="assets/shop/stories.js?v=2026122702"></script>
-<script>
-var id=new URLSearchParams(location.search).get('id'),p=Cart.find(id),E=Cart.esc,el=document.getElementById('pd'),q=1;
-if(!p){el.innerHTML='<div class="empty">找不到這個商品。<br><br><a class="s-btn" href="shop.html">看看其他商品</a></div>';}
-else{document.title=p.name+'｜陳德聚堂選物';var out=p.stock===0;
-el.innerHTML='<div class="pd">'+(window.Stage&&Stage(p.id)?'<div><div class="pd-stage">'+Stage(p.id)+'</div>'+StageMore(p.id)+'</div>':'<img src="'+E(p.img)+'" alt="'+E(p.name)+'">')+'<div><span class="p-tag">'+E(p.tag||'')+'</span><h1>'+E(p.name)+'</h1>'+Story.hook(p.id)+'<div class="p-price">'+Cart.money(p.price)+'</div><p>'+E(p.desc||p.short||'')+'</p>'+Story.bit(p.id)+(out?'<p><button class="s-btn" disabled>已售完</button></p>':'<p><span class="qty"><button onclick="chg(-1)">−</button><span id="q">1</span><button onclick="chg(1)">+</button></span></p><p><button class="s-btn" onclick="Cart.add(p.id,q)">加入購物車</button> <a class="s-btn ghost" href="cart.html" onclick="Cart.add(p.id,q)">直接購買</a></p>')+'</div></div>'+Story.block(p.id)+Story.course();}
-function chg(d){q=Math.max(1,Math.min(q+d,p.stock||99));document.getElementById('q').textContent=q;}
-</script>
+<script>var id=new URLSearchParams(location.search).get("id"),p=Cart.find(id),E=Cart.esc,el=document.getElementById("pd"),q=1;if(p){document.title=p.name+"｜陳德聚堂選物";var out=0===p.stock;el.innerHTML='<div class="pd">'+(window.Stage&&Stage(p.id)?'<div><div class="pd-stage">'+Stage(p.id)+"</div>"+StageMore(p.id)+"</div>":'<img src="'+E(p.img)+'" alt="'+E(p.name)+'">')+'<div><span class="p-tag">'+E(p.tag||"")+"</span><h1>"+E(p.name)+"</h1>"+Story.hook(p.id)+'<div class="p-price">'+Cart.money(p.price)+"</div><p>"+E(p.desc||p.short||"")+"</p>"+Story.bit(p.id)+(out?'<p><button class="s-btn" disabled>已售完</button></p>':'<p><span class="qty"><button onclick="chg(-1)">−</button><span id="q">1</span><button onclick="chg(1)">+</button></span></p><p><button class="s-btn" onclick="Cart.add(p.id,q)">加入購物車</button> <a class="s-btn ghost" href="cart.html" onclick="Cart.add(p.id,q)">直接購買</a></p>')+"</div></div>"+Story.block(p.id)+Story.course()}else el.innerHTML='<div class="empty">找不到這個商品。<br><br><a class="s-btn" href="shop.html">看看其他商品</a></div>';function chg(t){q=Math.max(1,Math.min(q+t,p.stock||99)),document.getElementById("q").textContent=q}</script>
 </body>
 </html>
